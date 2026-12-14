@@ -3,8 +3,8 @@ import * as path from 'path';
 import * as fs from 'fs-extra';
 import { PropertySignature } from 'ts-morph';
 
-import '../logger';
-import { NamespaceIndexTypes } from '../common';
+import '../common/logger';
+import { NamespaceIndexTypes } from '../common/commonTypes';
 import { InterfaceData } from '../entities/interfaceData-clean';
 import { HeaderInfo } from '../entities/headerInfo';
 // import { InterfaceProperties } from '../entities/interfaceProperties';

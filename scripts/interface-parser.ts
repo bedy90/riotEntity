@@ -2,8 +2,8 @@ import * as fastGlob from 'fast-glob';
 import * as path from 'path';
 import { Project, InterfaceDeclaration, TypeAliasDeclaration, ClassDeclaration, SourceFile } from 'ts-morph';
 
-import './logger';
-import { NamespaceIndexTypes } from './common';
+import './common/logger';
+import { NamespaceIndexTypes } from './common/commonTypes';
 import { HeaderInfo } from './entities/headerInfo';
 import { InterfaceData } from './entities/interfaceData-clean';
 
