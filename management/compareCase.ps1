@@ -1,3 +1,5 @@
+Push-Location ..\
+
 # Liste des fichiers vus par Git
 $gitFiles = git ls-files
 
@@ -11,3 +13,5 @@ foreach ($gf in $gitFiles) {
         Write-Host "Différence de casse : Git='$gf' / Disque='$match'"
     }
 }
+
+Pop-Location

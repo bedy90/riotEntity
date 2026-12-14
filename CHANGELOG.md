@@ -47,6 +47,22 @@ Changelog entries are classified using the following labels _(from [keep-a-chang
   - Missing interface
 </details>
 
+## [2025.1.4] - 2025-09-27
+<details>
+  <summary>Version 2025.1.4</summary>
+
+### Added
+
+### Changed
+- Revision of the tree structure for scripts (management) and internal markdowns (documentation)
+
+### Fixed
+
+### Security
+ - Validate "Shai-Hulud" Worm
+
+</details>
+
 ## [2025.1.3] - 2025-09-11
 <details>
   <summary>Version 2025.1.3</summary>

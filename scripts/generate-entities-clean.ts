@@ -1,10 +1,10 @@
 import { Project } from 'ts-morph';
 
-import './logger';
-import { logType } from './logger';
+import './common/logger';
+import { logType } from './common/logger';
+import { NamespaceIndexTypes } from './common/commonTypes';
 
 import { InterfaceData } from './entities/interfaceData-clean';
-import { NamespaceIndexTypes } from './common';
 import { GenerateIndex } from './index/generate-index';
 import { InterfaceParser } from './interface-parser';
 import { GenerateValidator } from './index/generate-validator';
@@ -87,16 +87,19 @@ switch (firstArgs) {
 
   case '2':
   case 'schema':
-    console.log(logType.SCHEMA, 'Generation of validation schemas from main interfaces.');
-    // mainGenerator.processValidator(['src/interface/**/*.ts', '!src/interface/**/index.ts'], NamespaceIndexTypes.VALIDATOR);
-    console.log(logType.SCHEMA, 'Generation of validations classes from interfaces is now complete');
+    console.log(logType.SCHEMA, 'Coming soon !');
+
+    // console.log(logType.SCHEMA, 'Generation of validation schemas from main interfaces.');
+    // // mainGenerator.processValidator(['src/interface/**/*.ts', '!src/interface/**/index.ts'], NamespaceIndexTypes.VALIDATOR);
+    // console.log(logType.SCHEMA, 'Generation of validations classes from interfaces is now complete');
 
   case '3':
   case 'validator':
-    console.log(logType.VALIDATOR, 'Generation of validations classes from main interfaces.');
-    // console.warn(logType.CLASS, 'The process has been deactivated.');
-    mainGenerator.processValidator(['src/interface/**/*.ts', '!src/interface/**/index.ts'], NamespaceIndexTypes.VALIDATOR);
-    console.log(logType.VALIDATOR, 'Generation of validations classes from interfaces is now complete');
+    console.log(logType.VALIDATOR, 'Coming soon !');
+    // console.log(logType.VALIDATOR, 'Generation of validations classes from main interfaces.');
+    // // console.warn(logType.CLASS, 'The process has been deactivated.');
+    // mainGenerator.processValidator(['src/interface/**/*.ts', '!src/interface/**/index.ts'], NamespaceIndexTypes.VALIDATOR);
+    // console.log(logType.VALIDATOR, 'Generation of validations classes from interfaces is now complete');
     break;
 
   default:

@@ -219,22 +219,17 @@ console.error = function (message?: any, ...params: any[]) {
     exError.apply(this, [prefixMessage(logPrefix.error, formatOrignalString(message, params))]);
 };
 
-// declare global {
-//     interface Console {
-//         api: (message?: any, ...params: any[]) => void
-//     }
-// }
-
 /* eslint-disable @typescript-eslint/no-explicit-any */
-// console.api = function (message?: any, ...params: any[]) {
-//     exLog.apply(this, [prefixMessage(logPrefix.api, formatOrignalString(message, params))]);
-// };
+export const log = console.log;
+export const debug = console.debug;
+export const error = console.error;
+export const info = console.info;
+export const warn = console.warn;
 
-module.exports.log = console.log;
-module.exports.debug = console.debug;
-module.exports.warn = console.warn;
-module.exports.info = console.info;
-module.exports.error = console.error;
-
-// module.exports.api = console.api;
-
+export default {
+  log,
+  debug,
+  error,
+  info,
+  warn,
+};

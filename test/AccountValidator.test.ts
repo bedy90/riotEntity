@@ -85,7 +85,7 @@ describe('Has a invalid AccountDTO - Validate using validator', () => {
             gameName: 'gameName',
             puuid: 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEaoZZGdKD-qgYbMPK42jg'
         };
-
+                
         let result = Validators.AccountValidator.validate(jsonObject);
 
         expect(result).not.toBeNull();

@@ -1,6 +1,7 @@
 import { InterfaceDeclaration, PropertySignature, Type, TypeAliasDeclaration } from 'ts-morph';
-import { ImportTypes, NamespaceIndexTypes } from '../common';
 import path from 'path';
+
+import { ImportTypes, NamespaceIndexTypes } from '../common/commonTypes';
 import { HeaderInfo } from './headerInfo';
 import { InterfaceProperties } from './interfaceProperties';
 
