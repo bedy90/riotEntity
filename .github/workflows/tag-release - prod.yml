@@ -1,0 +1,60 @@
+# Crée automatiquement le tag Git et la GitHub Release correspondant à la
+# version de package.json dès qu'un merge arrive sur `prod` (PR "Merge DEV to
+# PROD"). La publication de la "release" déclenche ensuite en cascade
+# `deploy package - prod.yml` (trigger `release: published`), qui build et
+# publie le package npm — aucune étape manuelle n'est plus nécessaire.
+name: 'Bedy90 - Riot Entity - Tag & Release on PROD merge'
+
+on:
+  push:
+    branches: ["prod"]
+
+permissions:
+  contents: write
+
+jobs:
+  tag-release:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Lire la version de package.json
+      id: version
+      run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+    - name: Vérifier si la release existe déjà
+      id: check
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        if gh release view "${{ steps.version.outputs.version }}" >/dev/null 2>&1; then
+          echo "exists=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "exists=false" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Extraire l'entrée CHANGELOG.md correspondante
+      if: steps.check.outputs.exists == 'false'
+      run: |
+        awk -v ver="${{ steps.version.outputs.version }}" '
+          $0 ~ "^## \\[" ver "\\]" { found=1; next }
+          found && /^<details>/ { next }
+          found && /^<\/details>/ { exit }
+          found && /^## \[/ { exit }
+          found { print }
+        ' CHANGELOG.md > release-notes.md
+
+    - name: Créer le tag et la Release
+      if: steps.check.outputs.exists == 'false'
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        gh release create "${{ steps.version.outputs.version }}" \
+          --title "v${{ steps.version.outputs.version }}" \
+          --target prod \
+          --generate-notes \
+          --notes-file release-notes.md
