@@ -92,6 +92,7 @@ switch (firstArgs) {
     // console.log(logType.SCHEMA, 'Generation of validation schemas from main interfaces.');
     // // mainGenerator.processValidator(['src/interface/**/*.ts', '!src/interface/**/index.ts'], NamespaceIndexTypes.VALIDATOR);
     // console.log(logType.SCHEMA, 'Generation of validations classes from interfaces is now complete');
+    break;
 
   case '3':
   case 'validator':

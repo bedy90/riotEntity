@@ -7,7 +7,6 @@ import '../common/logger';
 import { logType } from '../common/logger';
 
 import { InterfaceData } from '../entities/interfaceData-clean';
-import { HeaderInfo } from '../entities/headerInfo';
 
 export class GenerateClasses {
 
