@@ -47,6 +47,27 @@ Changelog entries are classified using the following labels _(from [keep-a-chang
   - Missing interface
 </details>
 
+## [2026.1.1] - 2026-12-20
+<details>
+  <summary>Version 2026.1.1</summary>
+
+### Changed
+- Restructured the scripts generation pipeline (split `scripts/common.ts` into `commonTypes`/`commonUtils`, isolated the `scripts/` module system in CommonJS, removed the dead `generate-entities.ts` generator)
+- Updated import paths and npm scripts documentation
+- Reorganized internal documentation (`documentation/`, `management/`)
+- Added the `shared-agent-rules` submodule (Claude Code / Antigravity commands)
+- Added a plan for deferred dependency updates (ts-morph, etc.)
+
+### Fixed
+- Missing `.js` extension in `League/index.ts` (validator)
+- Switch fall-through in `generate-entities`
+
+### Security
+- Removed the `eslint-define-config` dependency and updated the lockfile following the "Shai-Hulud" npm supply-chain attack
+- Renamed the npm token variable (`GITHUB_TOKEN` → `GITHUB_PWA_TOKEN`) in `.npmrc.exemple`
+
+</details>
+
 ## [2025.1.3] - 2025-09-11
 <details>
   <summary>Version 2025.1.3</summary>

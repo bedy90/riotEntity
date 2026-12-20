@@ -2,8 +2,10 @@
 import * as path from 'path';
 import * as fs from 'fs-extra';
 
-import '../logger';
-import { NamespaceIndexTypes } from '../common';
+import '../common/logger';
+// import { logType } from '../common/logger';
+
+import { NamespaceIndexTypes } from '../common/commonTypes';
 import { InterfaceData } from '../entities/interfaceData-clean';
 
 export class GenerateIndex {

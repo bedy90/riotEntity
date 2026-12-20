@@ -9,6 +9,10 @@ lerna-debug.log*
 # Test
 _result
 
+# Config régénérée à la volée par `npm run generate:configFile` / generate:ts-to-zod*
+# (retirée du repo volontairement — voir commit a809492)
+scripts/ts-to-zod.config.cjs
+
 # Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
@@ -114,3 +118,14 @@ distPackage/
 generate/
 _temp/
 old/
+
+# >>> shared-claude-links (géré par .shared-rules/scripts/Sync-ClaudeLinks.ps1) >>>
+# Liens vers les artefacts du submodule (.shared-rules) — non versionnés ici.
+.claude/commands/devops/
+.claude/commands/git/
+.claude/commands/release/
+.claude/commands/repo/
+# Config locale des commandes — voir .shared-rules/docs/wit/CONFIG.md.
+# (Le journal d'écriture, lui, est versionné : .shared-rules/docs/LOGGING.md.)
+.claude/wit.config.json
+# <<< shared-claude-links <<<

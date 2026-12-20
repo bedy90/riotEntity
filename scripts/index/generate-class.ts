@@ -3,10 +3,10 @@ import * as glob from 'glob';
 import * as fs from 'fs-extra';
 import * as path from 'path';
 
-import './logger';
-import { logType } from '../logger';
+import '../common/logger';
+import { logType } from '../common/logger';
 
-import { InterfaceData, HeaderInfo } from '../entities/interfaceData';
+import { InterfaceData } from '../entities/interfaceData-clean';
 
 export class GenerateClasses {
 

@@ -1,4 +1,4 @@
-import { NamespaceIndexTypes } from "../common";
+import { NamespaceIndexTypes } from "../common/commonTypes";
 
 
 export class HeaderInfo {

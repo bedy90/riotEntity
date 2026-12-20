@@ -6,11 +6,9 @@
 
 `export const XYZ` : Synxtaxe permet l'export d'un objet/variable **XYZ** pour qu'il soit utilisable ailleurs.
 
-
 # Déclaration
     ! : assertion de non-nullabilité
     ? : propriété optionnelle, peut être "null" ou "undefined".
-
 
 # Obtenir arborescensces
 `tree /f > arb.txt`
@@ -31,7 +29,6 @@ Windows : true
 # Corriger les conflits
 `git mv --cached NomFichier NomFICHIER`
 
-
 # Gestion jest
 npx jest --config jest.config.js
 
@@ -51,12 +48,43 @@ Pour exporter une classe, il faut utilisé `export const`
 export const AccountValidator = AccountValidator_v1;
 ```
 
+# NPM
+`npm install --omit=optional`
+        
+## prune
+**Fonction principale :** Supprime les packages « extraneous », c’est-à-dire présents dans le dossier node_modules mais non référencés dans le fichier package.json.
+Cela permet d’alléger le projet et d’éviter que des dépendances inutiles, souvent oubliées ou obsolètes, traînent sur le serveur ou localement.
+
+*Options utiles :*
+- `--production`: Supprime les dépendances listées comme devDependencies, utile avant un déploiement en production.
+- `--dry-run` : Affiche ce que la commande supprimerait sans rien effacer réellement.
+
+Cette commande est recommandée après avoir retiré ou modifié des dépendances dans le package.json pour garder le projet propre.
+
+
+## depcheck (a installé)
+**depcheck** est un outil externe *(non inclus dans npm en natif)* qui analyse le code source pour repérer les dépendances non utilisées et celles qui sont utilisées sans être listées dans le package.json.
+
+Pratique pour des audits de projet, il aide à identifier ce qui peut être supprimé ou ce qu’il pourrait manquer dans la configuration des dépendances.
+
+Il signale les imports inutilisés, les modules jamais appelés ou des erreurs de déclaration.
+
+*-*Usage typique en projet*
+Il est courant de faire un audit avec depcheck pour repérer les dépendances superflues dans le code.
+
+Ensuite, on peut exécuter npm prune pour supprimer physiquement les packages inutiles du dossier node_modules
+
 # build
 `tsc -p tsconfig.build.json`
 
 npx ts-node --show-config
 
 npx ts-node -r tsconfig-paths/register src/manual_test.ts
+
+node --no-warnings --loader ts-node/esm scripts/generate-entities-clean.ts validator 
+
+Possible de peut-être pouvoir ramener l'ancienne méthode `npx ts-node -P tsconfig.scripts.json scripts/generate-entities-clean.ts validator`
+Mais il faut retirer le « .js » dans les imports
 
 # Exportation
 
