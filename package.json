@@ -18,7 +18,7 @@
   },
   "scripts": {
     "== Run ==": "",
-    "run:test": "npx ts-node -r tsconfig-paths/register src/manual_test.ts",
+    "run:test": "node --no-warnings --loader ts-node/esm -r tsconfig-paths/register src/manual_test.ts",
     "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --coverage",
     "== Generator ==": "",
     "generate": "npx ts-node -P tsconfig.scripts.json scripts/generate-entities-clean.ts",
