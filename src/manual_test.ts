@@ -1,10 +1,7 @@
-import { Interfaces, Validators } from './index';
+import { Interfaces, Validators } from './index.js';
 
 // L'import via ALIAS ne fonctionne pas, car le fichier est « Exclude » dans tsconfig.json
 // import { Interfaces, Validators } from '@/riotentity';
-
-import '../scripts/logger';
-import { logType } from '../scripts/logger';
 
 const interfaceByInterface: Interfaces.IAccountDTO = {
     gameName: 'gameName',
@@ -59,12 +56,12 @@ const interfaceByVersion: Interfaces.IAccountDTO_v1 = {
 
 console.log(`interfaceByInterface : ${JSON.stringify(interfaceByInterface)}`);
 let result = Validators.AccountValidator.validate(interfaceByInterface);
-console.log(logType.TEST, `interfaceByInterface has AccountDTO : ${result.success ? result.success : (result.success + ' => ' + result.error)}`);
+console.log(`interfaceByInterface has AccountDTO : ${result.success ? result.success : (result.success + ' => ' + result.error)}`);
 console.log('');
 
 console.log(`interfaceByVersion : ${JSON.stringify(interfaceByVersion)}`);
 result = Validators.AccountValidator.validate(interfaceByVersion);
-console.log(logType.TEST, `interfaceByFolder has AccountDTO : ${result.success ? result.success : (result.success + ' => ' + result.error)}`);
+console.log(`interfaceByFolder has AccountDTO : ${result.success ? result.success : (result.success + ' => ' + result.error)}`);
 console.log('');
 
 // console.log(`fullpathInterface : ${JSON.stringify(fullpathInterface)}`);

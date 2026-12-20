@@ -1,4 +1,6 @@
-cd src/interface
+Push-Location ..\src\interface
+
+# cd src/interface
 
 Get-ChildItem -Recurse -Filter *.ts | 
   Select-String -Pattern 'export (interface|type) (\w+)' | 
@@ -8,4 +10,6 @@ Get-ChildItem -Recurse -Filter *.ts |
   Select-Object -ExpandProperty Name
 
 
-cd ../..
+# cd ../..
+
+Pop-Location
