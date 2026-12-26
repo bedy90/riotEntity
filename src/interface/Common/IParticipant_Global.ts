@@ -24,6 +24,8 @@ export interface IParticipant_Global {
 
     /**
      * Encrypted puuid of this participant
+     * @minLength 78
+     * @maxLength 78
      */
     puuid: string;
 

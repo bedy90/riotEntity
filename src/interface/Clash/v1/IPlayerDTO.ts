@@ -12,7 +12,8 @@ import { Declarations } from '../../../index.js';
 export interface IPlayerDTO_v1 {
      /**
      * Player Universal Unique Identifier
-     * @length 78
+     * @minLength 78
+     * @maxLength 78
      */
     puuid: string;
 
@@ -24,11 +25,16 @@ export interface IPlayerDTO_v1 {
 
     /**
      * (Legal values: UNSELECTED, FILL, TOP, JUNGLE, MIDDLE, BOTTOM, UTILITY)
+     * @remarks `Declarations.ClashPosition` (enum centralisé, réutilisable) ; `| string` reste
+     * permissif si Riot ajoute une valeur non listée. Le schéma utilise `z.enum()` — `ts-to-zod`
+     * ne peut pas valider ce champ (limitation de l'outil sur les types importés d'un autre fichier,
+     * voir `ts-to-zod.config.cjs`, entrée `PlayerSchema`, `skipValidation: true`).
      */
     position: Declarations.ClashPosition | string;
 
     /**
      * 	(Legal values: CAPTAIN, MEMBER)
+     * @remarks `Declarations.ClashRole`, voir `position` ci-dessus pour la raison.
      */
     role: Declarations.ClashRole | string;
 }

@@ -1,7 +1,7 @@
-import { GameMode, GameType } from '../../index.js';
 import { IBannedChampion_Global } from './IBannedChampion_Global.js';
 import { IObserver_Global } from './IObserver_Global.js';
 import { IParticipant_Global } from './IParticipant_Global.js';
+import { Declarations } from '../../index.js';
 
 /**
  * Interface IFeaturedGameInfo_Global
@@ -14,8 +14,12 @@ import { IParticipant_Global } from './IParticipant_Global.js';
 export interface IFeaturedGameInfo_Global {
     /**
      * The game mode (Legal values: CLASSIC, ODIN, ARAM, TUTORIAL, ONEFORALL, ASCENSION, FIRSTBLOOD, KINGPORO)
+     * @remarks `Declarations.GameMode` (enum centralisé, réutilisable) ; `| string` reste permissif
+     * si Riot ajoute une valeur non listée. Le schéma utilise `z.enum()` — `ts-to-zod` ne peut
+     * pas valider ce champ (limitation de l'outil sur les types importés d'un autre fichier, voir
+     * `ts-to-zod.config.cjs`, entrée `FeaturedGameInfo_GlobalSchema`, `skipValidation: true`).
      */
-    gameMode: GameMode | string;
+    gameMode: Declarations.GameMode | string;
 
     /**
      * The amount of time in seconds that has passed since the game started
@@ -29,8 +33,9 @@ export interface IFeaturedGameInfo_Global {
 
     /**
      * The game type (Legal values: CUSTOM_GAME, MATCHED_GAME, TUTORIAL_GAME)
+     * @remarks `Declarations.GameType`, voir `gameMode` ci-dessus pour la raison.
      */
-    gameType: GameType | string;
+    gameType: Declarations.GameType | string;
 
     /**
      * Banned champion information

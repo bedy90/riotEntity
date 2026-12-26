@@ -13,6 +13,8 @@ export interface ILeagueItemDTO_v4 {
 
     /**
      * 	Winning team on Summoners Rift.
+     * @format int
+     * @minimum 0
      */
     wins: number;
 
@@ -26,16 +28,23 @@ export interface ILeagueItemDTO_v4 {
 
     rank: string;
 
+    /**
+     * @format int
+     * @minimum 0
+     */
     leaguePoints: number;
 
     /**
      * Losing team on Summoners Rift.
+     * @format int
+     * @minimum 0
      */
     losses: number;
 
      /**
      * Player's encrypted puuid.
-     * @length 78
+     * @minLength 78
+     * @maxLength 78
      */
      puuid: string;
 }

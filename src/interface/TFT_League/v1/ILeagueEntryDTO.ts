@@ -12,7 +12,8 @@ import { Interfaces } from '../../../index.js';
 export interface ILeagueEntryDTO_v1 extends Interfaces.Common.ILeagueEntryDTO_Global {
     /**
      * Player Universal Unique Identifier. Exact length of 78 characters. (Encrypted)
-     * @length 78
+     * @minLength 78
+     * @maxLength 78
      */
     puuid: string;
 

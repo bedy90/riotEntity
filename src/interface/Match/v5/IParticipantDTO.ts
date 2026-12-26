@@ -46,12 +46,17 @@ export interface IParticipantDTO_v5 {
 
     /**
      * This field is currently only utilized for Kayn's transformations. (Legal values: 0 - None, 1 - Slayer, 2 - Assassin)
+     * @remarks `Declarations.KaynChampionTransform` (enum centralisé, réutilisable) ; `| number`
+     * reste permissif si Riot ajoute une valeur non listée. Le schéma utilise `z.enum()` —
+     * `ts-to-zod` ne peut pas valider ce champ (limitation de l'outil sur les types importés d'un
+     * autre fichier, voir `ts-to-zod.config.cjs`, entrée `Match_ParticipantSchema`,
+     * `skipValidation: true`).
      */
     championTransform: Declarations.KaynChampionTransform | number;
 
     consumablesPurchased: number;
 
-    challenges: Interfaces.IChallengesDTO[];
+    challenges: Interfaces.IChallengesDTO;
 
     damageDealtToBuildings: number;
 
@@ -236,6 +241,10 @@ export interface IParticipantDTO_v5 {
 
     profileIcon: number;
 
+    /**
+     * @minLength 78
+     * @maxLength 78
+     */
     puuid: string;
 
     quadraKills: number;
