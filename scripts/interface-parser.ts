@@ -72,8 +72,6 @@ export class InterfaceParser {
 
             // Prefix filename pattern
             if (interfaceName.startsWith('I')) {
-                const className = interfaceName.substring(1);
-
                 // Extraire les informations JSDoc
                 const jsDocInfo: HeaderInfo = this.#extractJsDocInfoByDeclaration(iface);
 
@@ -89,8 +87,6 @@ export class InterfaceParser {
                 // Prepare interfaceData
                 const data: InterfaceData = new InterfaceData(jsDocInfo, interfaceName, filePath, fileName, this.namespaceType, iface, null);
 
-                // TODO 2025: revoir pour la gestion className/interfaceName/ValidatorName
-                // data.addJDOC(this.#generateJsDocHeader(className, jsDocInfo.namespace, jsDocInfo.version, jsDocInfo.name, jsDocInfo.prefix));
                 this.#addEntities(jsDocInfo, data);
 
 
@@ -119,8 +115,6 @@ export class InterfaceParser {
             }
 
             if ((globalType && globalType.length > 0) && (typeName.startsWith('I') && (!includeGlobal && typeAlias.getTypeNode()?.getText()?.includes('_Global')))) {
-                const className = typeName.substring(1);
-
                 // Extraire les informations JSDoc
                 const jsDocInfo: HeaderInfo = this.#extractJsDocInfoByDeclaration(typeAlias);
 
@@ -137,8 +131,6 @@ export class InterfaceParser {
 
                 // Prepare interfaceData
                 const data: InterfaceData = new InterfaceData(jsDocInfo, typeName, filePath, fileName, this.namespaceType, globalInterface, null);
-                 // TODO 2025: revoir pour la gestion className/interfaceName/ValidatorName
-                // data.addJDOC(this.#generateJsDocHeader(className, jsDocInfo.namespace, jsDocInfo.version, jsDocInfo.name, jsDocInfo.prefix));
                 this.#addEntities(jsDocInfo, data);
 
                 returnValues.push(data);
@@ -146,43 +138,6 @@ export class InterfaceParser {
         });
 
         return returnValues;
-    }
-
-    /**
-     * Generate JDOC header for classContent
-     * @param className 
-     * @param namespace 
-     * @param version 
-     * @param name 
-     * @param prefix 
-     * @returns 
-     */
-    #generateJsDocHeader(objName: string, namespace: string, version: string, name: string, prefix: string): string {
-        let header = '';
-
-        header += '\n/**\n';
-        switch (this.namespaceType) {
-            case NamespaceIndexTypes.CLASSES:
-                header += ` * Class ${objName}\n`;
-                break;
-            case NamespaceIndexTypes.VALIDATOR:
-                header += ` * Validator ${objName}\n`;
-                break;
-            default:
-                header += ` * ${objName}\n`;
-                break;
-
-        }
-        header += ' *\n';
-        header += ` * @namespace ${namespace}\n`;
-        header += ` * @version ${version}\n`;
-        header += ` * @name ${name}\n`;
-        if (prefix && prefix !== undefined) {
-            header += ` * @prefix ${prefix}\n`;
-        }
-        header += ' */';
-
-        return header;
     }
 
     /**

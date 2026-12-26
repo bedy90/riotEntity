@@ -93,16 +93,7 @@ export class GenerateIndex {
                 });
 
                 // Prepare file generation
-                let subFolder = '';
-                if (type == NamespaceIndexTypes.INTERFACE) {
-                    subFolder = 'interface';
-                }
-                else if (type == NamespaceIndexTypes.CLASSES) {
-                    subFolder = 'entity';
-                }
-                else if (type == NamespaceIndexTypes.VALIDATOR) {
-                    subFolder = 'validator';
-                }
+                const subFolder = 'interface';
 
                 // Déterminer le chemin de sortie
                 const outputPath = path.join('generate', subFolder, `${namespace}`, 'index.ts');
@@ -115,15 +106,7 @@ export class GenerateIndex {
                 // Écrire le fichier index
                 fs.writeFileSync(outputPath, fileContent);
 
-                if (type == NamespaceIndexTypes.INTERFACE) {
-                    console.log(`[SUCCESS] Interface namespace Index '${outputFile}' has been generated`);
-                }
-                else if (type == NamespaceIndexTypes.CLASSES) {
-                    console.log(`[SUCCESS] Classes namespace Index '${outputFile}' has been generated`);
-                }
-                else if (type == NamespaceIndexTypes.VALIDATOR) {
-                    console.log(`[SUCCESS] Validators namespace Index '${outputFile}' has been generated`);
-                }
+                console.log(`[SUCCESS] Interface namespace Index '${outputFile}' has been generated`);
             });
         });
     }

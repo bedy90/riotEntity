@@ -21,8 +21,10 @@ export default defineConfig([globalIgnores([
     "distPackage/**/*",
     "scripts/**/*",
     "generate/**/*",
+    ".shared-rules/**/*",
     ".github/**/*",
-    "*.config.mjs"
+    "*.config.mjs",
+    "ts-to-zod.config.cjs"
 ]), {
     extends: compat.extends(
         "eslint:recommended",
