@@ -11,7 +11,7 @@
   * à tort "optionnelle". Ce n'est pas un défaut de nos interfaces ni de Zod : vérifié via
   * `tsc --strict` que `z.nativeEnum(Declarations.X)` (écrit à la main dans le schéma) satisfait bien
   * `z.ZodType<Interfaces.Y>` quand l'interface référence `Declarations.X`. Voir
-  * `documentation/plan-generation-zod-2026-12-21.md` pour le détail de la reproduction et le lien
+  * `documentation/plan/plan-generation-zod-2026-12-21.md` pour le détail de la reproduction et le lien
   * vers les issues GitHub `ts-to-zod` (#140/#203/#204/#239). `scripts/generate-zod.cjs` lit ce champ
   * pour exclure ces entrées de la passe de validation (le flag CLI --skipValidation est global et
   * ne respecte pas ce champ par entrée — contourné manuellement dans le script).

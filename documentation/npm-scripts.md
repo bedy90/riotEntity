@@ -40,7 +40,7 @@ et produit des artefacts dans `generate/` (dossier gitignoré, jamais committé)
 
 > Les cases `schema`/`validator` de ce générateur maison (`ts-morph`), ainsi que les scripts npm
 > `generate:schema`/`generate:validator`/`generate:all` qui les invoquaient, ont été **retirés** le
-> 2026-12-24 (Groupe 6 de `plan-generation-zod-2026-12-21.md`) : c'était du code mort, jamais
+> 2026-12-24 (Groupe 6 de `documentation/plan/plan-generation-zod-2026-12-21.md`) : c'était du code mort, jamais
 > terminé (`GenerateValidator`/`InterfaceData.validatorContent()` ne produisaient qu'un schéma vide,
 > `static schema = z.object({})`). La génération des schémas Zod passe désormais entièrement par
 > `generate:ts-to-zod`/`generate:zod` ci-dessous ; les wrappers `Validator` restent écrits à la main
@@ -53,7 +53,7 @@ et produit des artefacts dans `generate/` (dossier gitignoré, jamais committé)
 | `npm:refreshLock` | `npm i --package-lock-only` | ✅ (non destructif, mais modifie `package-lock.json`) | Resynchronise `package-lock.json` avec `package.json` sans toucher à `node_modules`. À lancer après tout bump manuel de version ou édition manuelle de `package.json`, avant de committer — sinon `npm ci` (utilisé en CI) peut échouer sur une incohérence de lockfile. |
 | `npm:unUsedPackage` | `npm prune` | 🚫 **Destructif** | Retire de `node_modules` les paquets qui ne sont plus listés dans `package.json`. Sûr en soi, mais modifie l'environnement local — pas testé ici pour ne pas perturber les autres vérifications de cette session. |
 | `npm:cleanDevPackage` | `npm prune --production` | 🚫 **Destructif** | Retire **tous les `devDependencies`** de `node_modules` (simule un environnement de prod). ⚠️ Casse immédiatement `eslint`, `jest`, `ts-node`, `tsup`, etc. localement — à utiliser uniquement pour vérifier ce qui tourne réellement sans les devDependencies, puis relancer `npm install` ensuite. |
-| `npm:checkDependecy` | `npx depcheck` | ✅ (mais bruyant) | Analyse statique des dépendances inutilisées/manquantes. **Attention aux faux positifs** : `depcheck` ne scanne pas correctement `scripts/` à cause de son `tsconfig` séparé — il signale `ts-morph`/`ts-jest`/`jest-junit`/`rimraf`/`cross-env`/`typescript-eslint` comme « inutilisés » alors qu'ils sont bien utilisés (CLI invoquées depuis les scripts npm, ou imports dans `scripts/`). En revanche, le signalement de `glob` comme inutilisé est **confirmé réel** (voir `documentation/plan-mise-a-jour-dependances-2025-12-11.md`, Groupe 4). |
+| `npm:checkDependecy` | `npx depcheck` | ✅ (mais bruyant) | Analyse statique des dépendances inutilisées/manquantes. **Attention aux faux positifs** : `depcheck` ne scanne pas correctement `scripts/` à cause de son `tsconfig` séparé — il signale `ts-morph`/`ts-jest`/`jest-junit`/`rimraf`/`cross-env`/`typescript-eslint` comme « inutilisés » alors qu'ils sont bien utilisés (CLI invoquées depuis les scripts npm, ou imports dans `scripts/`). En revanche, le signalement de `glob` comme inutilisé est **confirmé réel** (voir `documentation/plan/completed/plan-mise-a-jour-dependances-2025-12-11.md`, Groupe 4). |
 
 ## `== Eslint ==`
 
@@ -69,7 +69,7 @@ et produit des artefacts dans `generate/` (dossier gitignoré, jamais committé)
 | `publish_dry` | `npm publish --dry-run` | ✅ | Simule une publication npm depuis la racine du repo (utilise le `package.json` racine + son champ `files`). Montre le contenu exact du tarball sans rien publier. |
 | `publish_build_dry` | `npm publish ./build --dry-run` | ✅ (nécessite un build préalable) | Simule une publication depuis `build/`, avec le `package.json` **généré** pour la prod (`build:package`) — plus proche de ce qui sera réellement publié. |
 | `build:package` | `node scripts/generate-prod-package.cjs` | ✅ | Génère un `package.json` allégé/adapté dans `build/` (sans devDependencies, chemins réécrits), et copie `README.md`/`CHANGELOG.md` dans `build/`. Utilisé en fin de `build:full` et `build:tsup_pack_rim`. |
-| `build:full` | `rimraf ./build && tsc && tsc-alias && npm run build:package` | ✅ | Build « officiel » actuel utilisé en CI (`.github/workflows/deploy package - prod.yml` / `alpha.yml` utilisent en fait `build:tsup_pack`, voir plus bas — `build:full` reste le build de référence local/historique). Produit uniquement de l'**ESM** (`build/index.js`). |
+| `build:full` | `rimraf ./build && tsc && tsc-alias && npm run build:package` | ✅ | Ancien build « officiel », **plus utilisé par la CI** depuis le branchement du build dual-format (`.github/workflows/deploy package - prod.yml` / `alpha.yml` appellent `build:tsup_pack`, voir plus bas). Produit uniquement de l'**ESM** (`build/index.js`) — gardé comme référence locale historique. |
 
 ## `== TO TEST==`
 
@@ -85,10 +85,11 @@ et produit des artefacts dans `generate/` (dossier gitignoré, jamais committé)
 | `build:tsup_pack` | `tsup --config tsup.config.ts` | ✅ | Build via `tsup`/esbuild. **C'est ce que la CI exécute réellement** (`deploy package - prod.yml` / `alpha.yml` → `npm run build:tsup_pack` puis `build:package`). Produit **CJS + ESM** (`build/index.cjs` et `build/index.js`) + déclarations `.d.ts`/`.d.cts`, contrairement à `build:full` qui ne produit que de l'ESM. |
 | `build:tsup_pack_rim` | `rimraf ./build && tsup --config tsup.config.ts && npm run build:package` | ✅ | Même chose que `build:tsup_pack`, mais nettoie `build/` avant et génère le `package.json` prod après — à utiliser pour une build locale complète équivalente à ce que fait la CI. |
 
-> **Point d'attention déjà documenté** (`documentation/plan-mise-a-jour-dependances-2025-12-11.md`,
-> Groupe 5) : même si `build:tsup_pack` produit un vrai fichier `.cjs`, le champ `exports` du
-> `package.json` racine pointe encore `"require"` vers le fichier ESM — le `.cjs` généré n'est pas
-> encore branché. Donc un consommateur tiers en `require()` ne profite pas encore de ce vrai CJS.
+> **Résolu** (`documentation/plan/completed/plan-mise-a-jour-dependances-2025-12-11.md`, Groupe 5,
+> livré via la PR #38) : le champ `exports` du `package.json` racine sépare désormais bien
+> `"require"` (→ `build/index.cjs` + `.d.cts`) et `"import"` (→ `build/index.js` + `.d.ts`). Un
+> consommateur tiers en `require()` profite donc d'un vrai CommonJS, indépendant du support
+> `require(esm)` de Node.
 
 ## `== 2025 ts-to-zod ==`
 
@@ -97,7 +98,7 @@ et produit des artefacts dans `generate/` (dossier gitignoré, jamais committé)
 | `generate:configFile` | `node scripts/generateJsonSchema.cjs` | ✅ | Régénère `ts-to-zod.config.cjs` **à la racine** (une entrée par interface réellement exportée par son barrel). Ce fichier est, lui, **versionné** (committé) — c'est l'ancien emplacement `scripts/ts-to-zod.config.cjs`, lui, qui reste gitignoré (obsolète, voir commit `a809492`). |
 | `generate:ts-to-zod` | `npx ts-to-zod` | ⚠️ **Interactif** | Lance l'outil tiers `ts-to-zod` seul, sans la logique de `generate:zod` ci-dessous ; sans argument, affiche un menu de sélection de config (bloquant). Utile pour un essai ponctuel sur une seule entrée (`npx ts-to-zod --config=<Nom>`), mais **pas** la commande à utiliser pour régénérer l'ensemble — voir `generate:zod`. |
 | `generate:ts-to-zod_conf` | `cd scripts && npx ts-to-zod && cd..` | ⚠️ **Interactif** + non portable | Identique au précédent mais exécuté depuis `scripts/` (pertinent si l'outil cherche sa config dans le répertoire courant). La syntaxe `cd..` (sans espace) fonctionne sous `cmd.exe` (shell par défaut de npm sur Windows) mais **casserait sous un shell POSIX** (Linux/macOS/CI Ubuntu) — non utilisé en CI actuellement, donc sans impact aujourd'hui, mais à corriger (`cd ..`) si ce script devait un jour tourner ailleurs que sur un poste Windows. |
-| `generate:zod` | `node scripts/generate-zod.cjs` | ✅ **Pipeline retenu** | Point d'entrée réel pour régénérer les schémas sous `generate/schema/**` (hors `src/`, à titre de vérification secondaire — le schéma à la main sous `src/schema/**` reste la source de vérité, voir `plan-generation-zod-2026-12-21.md`). Lance `ts-to-zod --all --skipValidation` (1ʳᵉ passe, car l'étape de validation de l'outil ne peut tourner qu'une fois tous les fichiers de sortie déjà sur disque), puis valide individuellement chaque entrée sauf celles marquées `skipValidation: true` dans `ts-to-zod.config.cjs` (limitation connue de `ts-to-zod` sur les types importés d'un autre fichier, ex. une énumération `Declarations.X` utilisée dans une interface — voir le plan). Remplace définitivement le générateur maison `ts-morph` (cases `schema`/`validator`, retirées comme code mort le 2026-12-24, voir Groupe 6 du même plan). |
+| `generate:zod` | `node scripts/generate-zod.cjs` | ✅ **Pipeline retenu** | Point d'entrée réel pour régénérer les schémas sous `generate/schema/**` (hors `src/`, à titre de vérification secondaire — le schéma à la main sous `src/schema/**` reste la source de vérité, voir `documentation/plan/plan-generation-zod-2026-12-21.md`). Lance `ts-to-zod --all --skipValidation` (1ʳᵉ passe, car l'étape de validation de l'outil ne peut tourner qu'une fois tous les fichiers de sortie déjà sur disque), puis valide individuellement chaque entrée sauf celles marquées `skipValidation: true` dans `ts-to-zod.config.cjs` (limitation connue de `ts-to-zod` sur les types importés d'un autre fichier, ex. une énumération `Declarations.X` utilisée dans une interface — voir le plan). Remplace définitivement le générateur maison `ts-morph` (cases `schema`/`validator`, retirées comme code mort le 2026-12-24, voir Groupe 6 du même plan). |
 
 ---
 

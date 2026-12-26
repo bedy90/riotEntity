@@ -1,7 +1,7 @@
 /**
  * Ce script NE GÉNÈRE AUCUN SCHÉMA. Il scanne `src/interface/**\/I*.ts` et produit uniquement la
  * config multi-fichiers (`name`/`input`/`output` par interface) consommée par `ts-to-zod --all`,
- * qui est l'outil qui génère réellement les schémas Zod. Voir `documentation/plan-generation-zod-2026-12-21.md`,
+ * qui est l'outil qui génère réellement les schémas Zod. Voir `documentation/plan/plan-generation-zod-2026-12-21.md`,
  * Groupe 2, pour le détail des contraintes de `ts-to-zod` (deux passages obligatoires via
  * `npm run generate:zod`, `ts-to-zod.config.cjs` qui doit rester à la racine, etc.).
  */
@@ -18,7 +18,7 @@ const ts = require('typescript');
  * schéma qui échouera toujours.
  *
  * Ne pas confondre avec les coquilles `extends Common.X_Global {}` (héritage cross-fichier,
- * voir `documentation/audit-groupe1-contraintes-2026-12-21.md` §1.3) : celles-là ONT des champs
+ * voir `documentation/plan/audit-groupe1-contraintes-2026-12-21.md` §1.3) : celles-là ONT des champs
  * réels (hérités) — voir `hasEmptyExtendsOfCommonGlobal` ci-dessous pour leur traitement, décidé
  * au Groupe 5.
  */

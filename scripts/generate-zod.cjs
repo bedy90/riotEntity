@@ -2,7 +2,7 @@
  * Point d'entrée unique pour la génération des schémas Zod via `ts-to-zod --all`.
  *
  * Nécessaire car `ts-to-zod --all`, sur ce repo (93 entrées de config), a trois contraintes
- * structurelles confirmées (voir `documentation/plan-generation-zod-2026-12-21.md`, Groupe 2) :
+ * structurelles confirmées (voir `documentation/plan/plan-generation-zod-2026-12-21.md`, Groupe 2) :
  *   1. Il ne crée pas les dossiers de sortie (`fs/promises.writeFile` échoue en ENOENT) — il faut
  *      les pré-créer.
  *   2. L'étape de validation de CHAQUE config relit le fichier de sortie de TOUTES les autres
