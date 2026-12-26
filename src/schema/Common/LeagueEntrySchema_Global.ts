@@ -4,7 +4,7 @@ import { MiniSeriesSchema_Global } from './MiniSeriesSchema_Global.js';
 
 export const LeagueEntrySchema_Global = z.object({
     leagueId: z.string(),
-    summonerId: z.string({ error: (issue) => issue.input === undefined ? 'summonerId is required' : 'not a string' })
+    summonerId: z.string({ error: 'not a string' })
         .max(63, { message: 'summonerId : Must be 63 characters long' })
         .nonempty({ message: 'summonerId is required' }).optional(),
     puuid: z.string({ error: (issue) => issue.input === undefined ? 'puuid is required' : 'not a string' })
