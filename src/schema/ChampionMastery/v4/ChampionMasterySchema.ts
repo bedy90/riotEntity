@@ -15,8 +15,8 @@ export const ChampionMasterySchema_v4 = z.object({
   championPointsSinceLastLevel: z.bigint(),
   markRequiredForNextLevel: z.number().int(),
   championSeasonMilestone: z.number().int(),
-  nextSeasonMilestone: NextSeasonMilestones_Schema_v4,
-  tokensEarned: z.number(),
+  nextSeasonMilestone: NextSeasonMilestones_Schema_v4.optional(),
+  tokensEarned: z.number().int(),
   milestoneGrades: z.array(z.string()),
 })
 .strict() satisfies z.ZodType<Interfaces.IChampionMasteryDTO_v4>;

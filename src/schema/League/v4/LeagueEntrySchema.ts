@@ -1,24 +1,16 @@
 import { z } from 'zod';
 import { Interfaces } from '../../../index.js';
-import { MiniSeriesSchema_v4 } from './MiniSeriesSchema.js';
+import { LeagueEntrySchema_Global } from '../../Common/LeagueEntrySchema_Global.js';
 
-export const LeagueEntrySchema_v4 = z.object({
-    leagueId: z.string(),
-    summonerId: z.string({ error: (issue) => issue.input === undefined ? 'summonerId is required' : 'not a string' })
-        .max(63, { message: 'summonerId : Must be 63 characters long' })
-        .nonempty({ message: 'summonerId is required' }).optional(),
-    puuid: z.string({ error: (issue) => issue.input === undefined ? 'puuid is required' : 'not a string' })
-        .length(78, { message: 'puuid : Must be 78 characters long' })
-        .nonempty({ message: 'puuid is required' }),
-    queueType: z.string(),
-    tier: z.string(),
-    rank: z.string(),
-    leaguePoints: z.number().int().min(0),
-    wins: z.number().int().min(0),
-    losses: z.number().int().min(0),
-    hotStreak: z.boolean(),
-    veteran: z.boolean(),
-    freshBlood: z.boolean(),
-    inactive: z.boolean(),
-    miniSeries: MiniSeriesSchema_v4.optional(),
-}).strict() satisfies z.ZodType<Interfaces.ILeagueEntryDTO_v4>;
+/**
+ * `ILeagueEntryDTO_v4` n'ajoute aucun champ propre à `Common.ILeagueEntryDTO_Global`
+ * (coquille `extends`, voir Groupe 5 du plan) : on réutilise directement le schéma Common
+ * au lieu de dupliquer ses champs.
+ */
+/**
+ * @remarks réutilise directement le schéma Common (`LeagueEntrySchema_Global`), sans `z.object()` propre.
+ * `Interfaces.ILeagueEntryDTO_v4` est une interface qui `extends` le type `_Global` correspondant sans ajouter ni
+ * redéfinir aucun champ — le schéma Common est donc déjà structurellement identique, pas besoin
+ * de le redupliquer.
+ */
+export const LeagueEntrySchema_v4 = LeagueEntrySchema_Global satisfies z.ZodType<Interfaces.ILeagueEntryDTO_v4>;
