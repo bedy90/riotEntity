@@ -115,6 +115,45 @@ describe('Has an invalid Participant - Validate using validator', () => {
 		expect(result.error).not.toBeNull();
 	});
 
+	test('Using a puuid typed as a number, invalid data', () => {
+		const jsonObject: any = {
+			spell2Id: BigInt(4),
+			profileIconId: BigInt(1),
+			summonerId: 'summoner-id',
+			puuid: 123456,
+			championId: BigInt(266),
+			teamId: BigInt(100),
+			spell1Id: BigInt(7),
+			bot: false,
+		};
+
+		let result = Validators.ParticipantValidator.validate(jsonObject);
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(false);
+		expect(result.error).not.toBeNull();
+		expect(result.error?.message).toContain('not a string');
+	});
+
+	test('Using a missing puuid, invalid data', () => {
+		const jsonObject: any = {
+			spell2Id: BigInt(4),
+			profileIconId: BigInt(1),
+			summonerId: 'summoner-id',
+			championId: BigInt(266),
+			teamId: BigInt(100),
+			spell1Id: BigInt(7),
+			bot: false,
+		};
+
+		let result = Validators.ParticipantValidator.validate(jsonObject);
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(false);
+		expect(result.error).not.toBeNull();
+		expect(result.error?.message).toContain('puuid is required');
+	});
+
 });
 
 describe('Has a valid CurrentGameParticipant - Validate using validator', () => {
@@ -145,6 +184,61 @@ describe('Has a valid CurrentGameParticipant - Validate using validator', () => 
 
 		expect(result).not.toBeNull();
 		expect(result.success).toBe(true);
+	});
+
+});
+
+describe('Has an invalid CurrentGameParticipant - Validate using validator', () => {
+
+	test('Using a puuid typed as a number, invalid data', () => {
+		const jsonObject: any = {
+			championId: BigInt(266),
+			perks: {
+				perkIds: [BigInt(1)],
+				perkStyle: BigInt(8000),
+				perkSubStyle: BigInt(8100),
+			},
+			profileIconId: BigInt(1),
+			teamId: BigInt(100),
+			summonerId: 'summoner-id',
+			puuid: 123456,
+			spell1Id: BigInt(7),
+			spell2Id: BigInt(4),
+			gameCustomizationObjects: [],
+			bot: false,
+		};
+
+		let result = Validators.CurrentGameParticipantValidator.validate(jsonObject);
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(false);
+		expect(result.error).not.toBeNull();
+		expect(result.error?.message).toContain('not a string');
+	});
+
+	test('Using a missing puuid, invalid data', () => {
+		const jsonObject: any = {
+			championId: BigInt(266),
+			perks: {
+				perkIds: [BigInt(1)],
+				perkStyle: BigInt(8000),
+				perkSubStyle: BigInt(8100),
+			},
+			profileIconId: BigInt(1),
+			teamId: BigInt(100),
+			summonerId: 'summoner-id',
+			spell1Id: BigInt(7),
+			spell2Id: BigInt(4),
+			gameCustomizationObjects: [],
+			bot: false,
+		};
+
+		let result = Validators.CurrentGameParticipantValidator.validate(jsonObject);
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(false);
+		expect(result.error).not.toBeNull();
+		expect(result.error?.message).toContain('puuid is required');
 	});
 
 });

@@ -74,4 +74,28 @@ describe('Has an invalid ActiveShardDTO - Validate using validator', () => {
         expect(result.error?.message).toContain('not a string');
     });
 
+    test('Using game/activeShard typed as a number, invalid data', () => {
+        const wrongGame = {
+            puuid: 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEaoZZGdKD-qgYbMPK42jg',
+            game: 123,
+            activeShard: 'na',
+        };
+
+        let result = Validators.ActiveShardValidator.validate(wrongGame);
+
+        expect(result.success).toBe(false);
+        expect(result.error?.message).toContain('not a string');
+
+        const wrongActiveShard = {
+            puuid: 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEaoZZGdKD-qgYbMPK42jg',
+            game: 'val',
+            activeShard: 123,
+        };
+
+        result = Validators.ActiveShardValidator.validate(wrongActiveShard);
+
+        expect(result.success).toBe(false);
+        expect(result.error?.message).toContain('not a string');
+    });
+
 });

@@ -66,6 +66,156 @@ describe('Has an invalid TFT_Spectactor Participant - Validate using validator',
 		expect(result.error).not.toBeNull();
 	});
 
+	test('Using a puuid typed as a number, invalid data (exercises Common/ParticipantSchema_Global.ts, aliased here)', () => {
+		const jsonObject = {
+			spell2Id: BigInt(4),
+			profileIconId: BigInt(1),
+			summonerId: 'summoner-id',
+			puuid: 123456,
+			championId: BigInt(266),
+			teamId: BigInt(100),
+			spell1Id: BigInt(7),
+		};
+
+		let result = Validators.TFT_ParticipantValidator.validate(jsonObject);
+
+		expect(result.success).toBe(false);
+		expect(result.error?.message).toContain('not a string');
+	});
+
+	test('Using a missing puuid, invalid data (exercises Common/ParticipantSchema_Global.ts, aliased here)', () => {
+		const jsonObject = {
+			spell2Id: BigInt(4),
+			profileIconId: BigInt(1),
+			summonerId: 'summoner-id',
+			championId: BigInt(266),
+			teamId: BigInt(100),
+			spell1Id: BigInt(7),
+		};
+
+		let result = Validators.TFT_ParticipantValidator.validate(jsonObject);
+
+		expect(result.success).toBe(false);
+		expect(result.error?.message).toContain('puuid is required');
+	});
+
+});
+
+describe('Has a valid TFT_Spectactor CurrentGameParticipant - Validate using validator directly', () => {
+
+	const validParticipant: Interfaces.ITFT_CurrentGameParticipant_v5 = {
+		championId: BigInt(0),
+		perks: {
+			perkIds: [],
+			perkStyle: BigInt(0),
+			perkSubStyle: BigInt(0),
+		},
+		profileIconId: BigInt(1),
+		teamId: BigInt(100),
+		summonerId: 'summoner-id',
+		puuid: validPuuid,
+		spell1Id: BigInt(0),
+		spell2Id: BigInt(0),
+		gameCustomizationObjects: [],
+	};
+
+	test('Using JSON object is valid', () => {
+		let result: any = Validators.TFT_CurrentGameParticipantValidator.validate(validParticipant);
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(true);
+	});
+
+	test('Using a puuid typed as a number, invalid data (exercises Common/CurrentGameParticipantSchema_Global.ts, aliased here)', () => {
+		const jsonObject = { ...validParticipant, puuid: 123456 };
+
+		let result = Validators.TFT_CurrentGameParticipantValidator.validate(jsonObject);
+
+		expect(result.success).toBe(false);
+		expect(result.error?.message).toContain('not a string');
+	});
+
+	test('Using a missing puuid, invalid data (exercises Common/CurrentGameParticipantSchema_Global.ts, aliased here)', () => {
+		const { puuid: _removed, ...jsonObject } = validParticipant;
+
+		let result = Validators.TFT_CurrentGameParticipantValidator.validate(jsonObject);
+
+		expect(result.success).toBe(false);
+		expect(result.error?.message).toContain('puuid is required');
+	});
+
+});
+
+describe('Has a valid TFT_Spectactor Perks - Validate using validator directly', () => {
+
+	test('Using JSON object is valid', () => {
+		const jsonObject: Interfaces.ITFT_Perks_v5 = {
+			perkIds: [BigInt(1), BigInt(2), BigInt(3)],
+			perkStyle: BigInt(8000),
+			perkSubStyle: BigInt(8100),
+		};
+
+		let result: any = Validators.TFT_PerksValidator.validate(jsonObject);
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(true);
+	});
+
+});
+
+describe('Has a valid TFT_Spectactor Observer - Validate using validator directly', () => {
+
+	test('Using JSON object is valid', () => {
+		const jsonObject: Interfaces.ITFT_Observer_v5 = {
+			encryptionKey: 'key',
+		};
+
+		let result: any = Validators.TFT_ObserverValidator.validate(jsonObject);
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(true);
+	});
+
+});
+
+describe('Has a valid TFT_Spectactor GameCustomizationObject - Validate using validator directly', () => {
+
+	test('Using JSON object is valid', () => {
+		const jsonObject: Interfaces.ITFT_GameCustomizationObject_v5 = {
+			category: 'category',
+			content: 'content',
+		};
+
+		let result: any = Validators.TFT_GameCustomizationObjectValidator.validate(jsonObject);
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(true);
+	});
+
+});
+
+describe('Has a valid TFT_Spectactor FeaturedGameInfo - Validate using validator directly', () => {
+
+	test('Using JSON object is valid', () => {
+		const jsonObject: Interfaces.ITFT_FeaturedGameInfo_v5 = {
+			gameMode: 'TFT',
+			gameLength: BigInt(300),
+			mapId: BigInt(22),
+			gameType: 'MATCHED_GAME',
+			bannedChampions: [],
+			gameId: BigInt(123456789),
+			observers: { encryptionKey: 'key' },
+			gameQueueConfigId: BigInt(1090),
+			participants: [],
+			platformId: 'NA1',
+		};
+
+		let result: any = Validators.TFT_FeaturedGameInfoValidator.validate(jsonObject);
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(true);
+	});
+
 });
 
 describe('Has a valid TFT_Spectactor CurrentGameInfo - Validate using validator', () => {

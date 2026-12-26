@@ -195,4 +195,39 @@ describe('Has a invalid AccountDTO - Validate using validator', () => {
         expect(result.error?.message).toContain('Must be 16 or fewer characters long')
     });
 
+    test('Wrong type (not a string) on each field -> "not a string"', () => {
+        const wrongPuuid = {
+            gameName: 'gameName',
+            puuid: 12345,
+            tagLine: 'tagL',
+        };
+
+        let result = Validators.AccountValidator.validate(wrongPuuid);
+
+        expect(result.success).toBe(false);
+        expect(result.error?.message).toContain('not a string');
+
+        const wrongGameName = {
+            gameName: 12345,
+            puuid: 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEaoZZGdKD-qgYbMPK42jg',
+            tagLine: 'tagL',
+        };
+
+        result = Validators.AccountValidator.validate(wrongGameName);
+
+        expect(result.success).toBe(false);
+        expect(result.error?.message).toContain('not a string');
+
+        const wrongTagLine = {
+            gameName: 'gameName',
+            puuid: 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEaoZZGdKD-qgYbMPK42jg',
+            tagLine: 12345,
+        };
+
+        result = Validators.AccountValidator.validate(wrongTagLine);
+
+        expect(result.success).toBe(false);
+        expect(result.error?.message).toContain('not a string');
+    });
+
 });

@@ -128,6 +128,59 @@ describe('Has an invalid TFT_League LeagueEntryDTO - Validate using validator', 
 		expect(result.error).not.toBeNull();
 	});
 
+	test('Using a puuid typed as a number, invalid data', () => {
+		const jsonObject: any = {
+			leagueId: 'league-id',
+			puuid: 123456,
+			queueType: 'RANKED_TFT_TURBO',
+			tier: 'GOLD',
+			rank: 'II',
+			leaguePoints: 50,
+			wins: 10,
+			losses: 5,
+			hotStreak: false,
+			veteran: false,
+			freshBlood: true,
+			inactive: false,
+			ratedTier: 'ORANGE',
+			ratedRating: '1200',
+		};
+
+		let result = Validators.TFT_LeagueEntryValidator.validate(jsonObject);
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(false);
+		expect(result.error).not.toBeNull();
+		expect(result.error?.message).toContain('not a string');
+	});
+
+	test('Using a summonerId typed as a number, invalid data', () => {
+		const jsonObject: any = {
+			leagueId: 'league-id',
+			puuid: validPuuid,
+			summonerId: 123456,
+			queueType: 'RANKED_TFT_TURBO',
+			tier: 'GOLD',
+			rank: 'II',
+			leaguePoints: 50,
+			wins: 10,
+			losses: 5,
+			hotStreak: false,
+			veteran: false,
+			freshBlood: true,
+			inactive: false,
+			ratedTier: 'ORANGE',
+			ratedRating: '1200',
+		};
+
+		let result = Validators.TFT_LeagueEntryValidator.validate(jsonObject);
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(false);
+		expect(result.error).not.toBeNull();
+		expect(result.error?.message).toContain('not a string');
+	});
+
 });
 
 describe('Has a valid TFT_League LeagueItemDTO - Validate using validator', () => {

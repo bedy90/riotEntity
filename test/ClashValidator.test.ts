@@ -51,6 +51,31 @@ describe('Has an invalid Clash PlayerDTO - Validate using validator', () => {
 		expect(result.error?.message).toContain('Must be 78 characters long');
 	});
 
+	test('Using a missing puuid, invalid data', () => {
+		const jsonObject = {
+			position: 'TOP',
+			role: 'MEMBER',
+		};
+
+		let result = Validators.Clash_PlayerValidator.validate(jsonObject);
+
+		expect(result.success).toBe(false);
+		expect(result.error?.message).toContain('puuid is required');
+	});
+
+	test('Using a puuid typed as a number, invalid data', () => {
+		const jsonObject = {
+			puuid: 123456,
+			position: 'TOP',
+			role: 'MEMBER',
+		};
+
+		let result = Validators.Clash_PlayerValidator.validate(jsonObject);
+
+		expect(result.success).toBe(false);
+		expect(result.error?.message).toContain('not a string');
+	});
+
 });
 
 describe('Has a valid Clash TournamentPhaseDTO - Validate using validator', () => {

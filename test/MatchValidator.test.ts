@@ -470,6 +470,58 @@ describe('Has a valid ParticipantDTO - Validate using validator', () => {
 		expect(result.error).not.toBeNull();
 	});
 
+	test('Using a puuid typed as a number, invalid data', () => {
+		const jsonObject: any = { puuid: 123456 };
+
+		let result = Validators.MatchParticipantValidator.validate(jsonObject);
+
+		expect(result.success).toBe(false);
+		expect(result.error?.message).toContain('not a string');
+	});
+
+	test('Using a missing puuid, invalid data', () => {
+		const jsonObject: any = {};
+
+		let result = Validators.MatchParticipantValidator.validate(jsonObject);
+
+		expect(result.success).toBe(false);
+		expect(result.error?.message).toContain('puuid is required');
+	});
+
+});
+
+describe('Has a valid InfoDTO - Validate using validator directly', () => {
+
+	test('Using JSON object (no participants/teams) is valid', () => {
+		const jsonObject: Interfaces.IInfoDTO_v5 = {
+			endOfGameResult: 'GameComplete',
+			gameCreation: 1700000000000n,
+			gameDuration: 1800n,
+			gameEndTimestamp: 1700001800000n,
+			gameId: 1234567890n,
+			gameMode: 'CLASSIC',
+			gameName: 'teambuilder-match-1234567890',
+			gameStartTimestamp: 1700000100000n,
+			gameType: 'MATCHED_GAME',
+			gameVersion: '14.1.1',
+			mapId: 11,
+			participants: [],
+			platformId: 'NA1',
+			queueId: 420,
+			teams: [],
+			tournamentCode: '',
+		};
+
+		let result: any = Validators.InfoValidator.validate(jsonObject);
+
+		if (!result.success) {
+			console.log(result.error);
+		}
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(true);
+	});
+
 });
 
 describe('Has an invalid MatchDTO - Validate using validator', () => {

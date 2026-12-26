@@ -74,4 +74,39 @@ describe('Has an invalid AccountRegionDTO - Validate using validator', () => {
         expect(result.error?.message).toContain('Must be 78 characters long');
     });
 
+    test('Using puuid/gameName/region typed as a number, invalid data', () => {
+        const wrongPuuid = {
+            puuid: 123,
+            gameName: 'gameName',
+            region: 'NA',
+        };
+
+        let result = Validators.AccountRegionValidator.validate(wrongPuuid);
+
+        expect(result.success).toBe(false);
+        expect(result.error?.message).toContain('not a string');
+
+        const wrongGameName = {
+            puuid: 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEaoZZGdKD-qgYbMPK42jg',
+            gameName: 123,
+            region: 'NA',
+        };
+
+        result = Validators.AccountRegionValidator.validate(wrongGameName);
+
+        expect(result.success).toBe(false);
+        expect(result.error?.message).toContain('not a string');
+
+        const wrongRegion = {
+            puuid: 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEaoZZGdKD-qgYbMPK42jg',
+            gameName: 'gameName',
+            region: 123,
+        };
+
+        result = Validators.AccountRegionValidator.validate(wrongRegion);
+
+        expect(result.success).toBe(false);
+        expect(result.error?.message).toContain('not a string');
+    });
+
 });

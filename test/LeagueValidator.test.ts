@@ -137,6 +137,55 @@ describe('Has an invalid LeagueEntryDTO - Validate using validator', () => {
         expect(result.error?.message).toContain('puuid is required');
     });
 
+    test('Using a puuid typed as a number, invalid data', () => {
+        const jsonObject: any = {
+            leagueId: 'league-id',
+            queueType: 'RANKED_SOLO_5x5',
+            tier: 'GOLD',
+            rank: 'II',
+            leaguePoints: 50,
+            wins: 10,
+            losses: 5,
+            hotStreak: false,
+            veteran: false,
+            freshBlood: true,
+            inactive: false,
+            puuid: 123456,
+        };
+
+        let result = Validators.LeagueEntryValidator.validate(jsonObject);
+
+        expect(result).not.toBeNull();
+        expect(result.success).toBe(false);
+        expect(result.error).not.toBeNull();
+        expect(result.error?.message).toContain('not a string');
+    });
+
+    test('Using a summonerId typed as a number, invalid data', () => {
+        const jsonObject: any = {
+            leagueId: 'league-id',
+            queueType: 'RANKED_SOLO_5x5',
+            tier: 'GOLD',
+            rank: 'II',
+            leaguePoints: 50,
+            wins: 10,
+            losses: 5,
+            hotStreak: false,
+            veteran: false,
+            freshBlood: true,
+            inactive: false,
+            puuid: validPuuid,
+            summonerId: 123456,
+        };
+
+        let result = Validators.LeagueEntryValidator.validate(jsonObject);
+
+        expect(result).not.toBeNull();
+        expect(result.success).toBe(false);
+        expect(result.error).not.toBeNull();
+        expect(result.error?.message).toContain('not a string');
+    });
+
 });
 
 describe('Has a valid LeagueItemDTO - Validate using validator', () => {
@@ -183,6 +232,47 @@ describe('Has an invalid LeagueItemDTO - Validate using validator', () => {
         expect(result.success).toBe(false);
         expect(result.error).not.toBeNull();
         expect(result.error?.message).toContain('Must be 78 characters long');
+    });
+
+    test('Using a puuid typed as a number, invalid data', () => {
+        const jsonObject: any = {
+            freshBlood: true,
+            wins: 10,
+            inactive: false,
+            veteran: false,
+            hotStreak: false,
+            rank: 'II',
+            leaguePoints: 50,
+            losses: 5,
+            puuid: 123456,
+        };
+
+        let result = Validators.LeagueItemValidator.validate(jsonObject);
+
+        expect(result).not.toBeNull();
+        expect(result.success).toBe(false);
+        expect(result.error).not.toBeNull();
+        expect(result.error?.message).toContain('not a string');
+    });
+
+    test('Using a missing puuid, invalid data', () => {
+        const jsonObject: any = {
+            freshBlood: true,
+            wins: 10,
+            inactive: false,
+            veteran: false,
+            hotStreak: false,
+            rank: 'II',
+            leaguePoints: 50,
+            losses: 5,
+        };
+
+        let result = Validators.LeagueItemValidator.validate(jsonObject);
+
+        expect(result).not.toBeNull();
+        expect(result.success).toBe(false);
+        expect(result.error).not.toBeNull();
+        expect(result.error?.message).toContain('puuid is required');
     });
 
 });

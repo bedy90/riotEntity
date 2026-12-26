@@ -137,4 +137,65 @@ describe('Has an invalid ChampionMasteryDTO - Validate using validator', () => {
         expect(result.error).not.toBeNull();
     });
 
+    test('Using puuid typed as a number, invalid data', () => {
+        const jsonObject = {
+            puuid: 123456,
+            championPointsUntilNextLevel: 1000n,
+            chestGranted: true,
+            championId: 1n,
+            lastPlayTime: 1700000000000n,
+            championLevel: 7,
+            championPoints: 123456,
+            championPointsSinceLastLevel: 100n,
+            markRequiredForNextLevel: 50,
+            championSeasonMilestone: 1,
+            tokensEarned: 2,
+            milestoneGrades: ['A', 'B'],
+        };
+
+        let result = Validators.ChampionMasteryValidator.validate(jsonObject);
+
+        expect(result.success).toBe(false);
+        expect(result.error?.message).toContain('not a string');
+    });
+
+});
+
+describe('Has a valid NextSeasonMilestonesDTO - Validate using validator directly', () => {
+
+    test('Using JSON object is valid', () => {
+        const jsonObject: Interfaces.INextSeasonMilestonesDTO_v4 = {
+            requireGradeCounts: { A: 1 },
+            rewardMarks: 2,
+            bonus: false,
+            rewardConfig: {
+                rewardValue: '1',
+                rewardType: 'CURRENCY',
+                maximumReward: 10,
+            },
+        };
+
+        let result: any = Validators.NextSeasonMilestonesValidator.validate(jsonObject);
+
+        expect(result).not.toBeNull();
+        expect(result.success).toBe(true);
+    });
+
+});
+
+describe('Has a valid RewardConfigDTO - Validate using validator directly', () => {
+
+    test('Using JSON object is valid', () => {
+        const jsonObject: Interfaces.IRewardConfigDTO_v4 = {
+            rewardValue: '1',
+            rewardType: 'CURRENCY',
+            maximumReward: 10,
+        };
+
+        let result: any = Validators.RewardConfigValidator.validate(jsonObject);
+
+        expect(result).not.toBeNull();
+        expect(result.success).toBe(true);
+    });
+
 });

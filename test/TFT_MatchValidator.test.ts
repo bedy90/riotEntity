@@ -113,6 +113,47 @@ describe('Has an invalid TFT_Match ParticipantDTO - Validate using validator', (
 		expect(result.error).not.toBeNull();
 	});
 
+	test('Using a puuid typed as a number, invalid data', () => {
+		const jsonObject = {
+			companion: validCompanion,
+			gold_left: 3,
+			last_round: 25,
+			level: 8,
+			placement: 1,
+			players_eliminated: 2,
+			puuid: 123456,
+			time_eliminated: 1800,
+			total_damage_to_players: 120,
+			traits: [validTrait],
+			units: [validUnit],
+		};
+
+		let result = Validators.TFT_MatchParticipantValidator.validate(jsonObject);
+
+		expect(result.success).toBe(false);
+		expect(result.error?.message).toContain('not a string');
+	});
+
+	test('Using a missing puuid, invalid data', () => {
+		const jsonObject = {
+			companion: validCompanion,
+			gold_left: 3,
+			last_round: 25,
+			level: 8,
+			placement: 1,
+			players_eliminated: 2,
+			time_eliminated: 1800,
+			total_damage_to_players: 120,
+			traits: [validTrait],
+			units: [validUnit],
+		};
+
+		let result = Validators.TFT_MatchParticipantValidator.validate(jsonObject);
+
+		expect(result.success).toBe(false);
+		expect(result.error?.message).toContain('puuid is required');
+	});
+
 });
 
 describe('Has a valid TFT_Match MetadataDTO - Validate using validator', () => {
@@ -167,6 +208,45 @@ describe('Has a valid TFT_Match MatchDTO - Validate using validator', () => {
 		};
 
 		let result: any = Validators.TFT_MatchValidator.validate(jsonObject);
+
+		if (!result.success) {
+			console.log(result.error);
+		}
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(true);
+	});
+
+});
+
+describe('Has a valid TFT_Match InfoDTO - Validate using validator directly', () => {
+
+	test('Using JSON object is valid', () => {
+		const jsonObject: Interfaces.ITFT_InfoDTO_v1 = {
+			game_datetime: 1700000000000,
+			game_length: 1800,
+			game_variation: '',
+			game_version: 'Version 14.1',
+			participants: [
+				{
+					companion: validCompanion,
+					gold_left: 3,
+					last_round: 25,
+					level: 8,
+					placement: 1,
+					players_eliminated: 2,
+					puuid: validPuuid,
+					time_eliminated: 1800,
+					total_damage_to_players: 120,
+					traits: [validTrait],
+					units: [validUnit],
+				},
+			],
+			queueId: 1090,
+			tft_set_number: 10,
+		};
+
+		let result: any = Validators.TFT_InfoValidator.validate(jsonObject);
 
 		if (!result.success) {
 			console.log(result.error);

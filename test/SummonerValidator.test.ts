@@ -194,4 +194,35 @@ describe('Has a invalid SummonerDTO - Validate using Validators', () => {
         expect(result.error?.message).toContain('puuid is required')
     });
 
+    test('Using a puuid typed as a number, invalid data', () => {
+        const wrongTypePuuid: any = {
+            puuid: 123456,
+            profileIconId: 1433,
+            revisionDate: 1745890069000n,
+            summonerLevel: 351n
+        };
+
+        let result = Validators.SummonerValidator.validate(wrongTypePuuid);
+
+        expect(result).not.toBeNull;
+        expect(result.success).toBe(false);
+        expect(result.error).not.toBeNull;
+        expect(result.error?.message).toContain('not a string');
+    });
+
+    test('Using a missing puuid, invalid data', () => {
+        const missingPuuid: any = {
+            profileIconId: 1433,
+            revisionDate: 1745890069000n,
+            summonerLevel: 351n
+        };
+
+        let result = Validators.SummonerValidator.validate(missingPuuid);
+
+        expect(result).not.toBeNull;
+        expect(result.success).toBe(false);
+        expect(result.error).not.toBeNull;
+        expect(result.error?.message).toContain('puuid is required');
+    });
+
 });
