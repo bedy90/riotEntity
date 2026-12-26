@@ -46,6 +46,20 @@ describe('Has a valid AccountDTO - Validate using validator', () => {
         expect(result.success).toBe(true);
     });
 
+    // gameName/tagLine are optional per Riot's API docs ("This field may be excluded from the
+    // response if the account doesn't have a gameName/tagLine") and per IAccountDTO_v1 itself
+    // (gameName?/tagLine?) - the schema must accept their absence.
+    test('Missing optional gameName/tagLine is still valid', () => {
+        const jsonObject = {
+            puuid: 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEaoZZGdKD-qgYbMPK42jg',
+        };
+
+        let result: any = Validators.AccountValidator.validate(jsonObject);
+
+        expect(result).not.toBeNull();
+        expect(result.success).toBe(true);
+    });
+
 });
 
 describe('Has a invalid AccountDTO - Validate using validator', () => {
@@ -83,7 +97,7 @@ describe('Has a invalid AccountDTO - Validate using validator', () => {
     test('Using a incomplete JSON Object, invalid data', () => {
         const jsonObject = {
             gameName: 'gameName',
-            puuid: 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEaoZZGdKD-qgYbMPK42jg'
+            tagLine: 'tag',
         };
 
         let result = Validators.AccountValidator.validate(jsonObject);
@@ -91,7 +105,7 @@ describe('Has a invalid AccountDTO - Validate using validator', () => {
         expect(result).not.toBeNull();
         expect(result.success).toBe(false);
         expect(result.error).not.toBeNull();
-        expect(result.error?.message).toContain('tagLine is required');
+        expect(result.error?.message).toContain('puuid is required');
     });
 
 
