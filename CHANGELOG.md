@@ -27,8 +27,8 @@ This approach allows us to track changes and updates to the project over time.
 
 <details>
   <summary><strong>Types of changes</strong></summary>
-Changelog entries are classified using the following labels _(from [keep-a-changelog](http://keepachangelog.com/)_):
 
+Changelog entries are classified using the following labels _(from [keep-a-changelog](http://keepachangelog.com/)_):
 - `Added` for new features.
 - `Changed` for changes in existing functionality.
 - `Deprecated` for soon-to-be removed features.
@@ -36,15 +36,6 @@ Changelog entries are classified using the following labels _(from [keep-a-chang
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities.
 
-</details>
-
-<details>
-  <summary><strong>Unreleased</strong></summary>
-
-  ### Upcoming
-  - Zod schema
-  - Zod validator
-  - Missing interface
 </details>
 
 ## [2026.1.1] - 2026-12-20
