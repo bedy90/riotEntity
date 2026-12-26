@@ -1,0 +1,12 @@
+"area:interface":
+  - changed-files:
+      - any-glob-to-any-file: "src/interface/**/*"
+"area:schema":
+  - changed-files:
+      - any-glob-to-any-file: "src/schema/**/*"
+"area:validator":
+  - changed-files:
+      - any-glob-to-any-file: "src/validator/**/*"
+"area:generator":
+  - changed-files:
+      - any-glob-to-any-file: "scripts/**/*"

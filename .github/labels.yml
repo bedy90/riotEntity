@@ -1,0 +1,12 @@
+area:interface:
+  color: "1D76DB"
+  description: "Interfaces DTO et contraintes de validation"
+area:schema:
+  color: "0E8A16"
+  description: "Schémas Zod générés par ts-to-zod"
+area:validator:
+  color: "5319E7"
+  description: "Validateurs Zod générés"
+area:generator:
+  color: "FBCA04"
+  description: "Scripts du pipeline de génération (ts-to-zod, etc.)"
