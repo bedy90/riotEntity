@@ -35,11 +35,16 @@ et produit des artefacts dans `generate/` (dossier gitignoré, jamais committé)
 
 | Script | Commande | Statut | Utilité |
 |---|---|---|---|
-| `generate` | `ts-node -P tsconfig.scripts.json scripts/generate-entities-clean.ts` | ⚠️ (point d'entrée brut) | Lancé sans sous-commande, affiche juste `Invalid parameters`. Pas destiné à être appelé seul — sert de base aux 3 scripts `generate:*` ci-dessous, qui lui passent `index`/`schema`/`validator` en argument. |
+| `generate` | `ts-node -P tsconfig.scripts.json scripts/generate-entities-clean.ts` | ⚠️ (point d'entrée brut) | Lancé sans sous-commande, affiche juste `Invalid parameters`. Pas destiné à être appelé seul — sert de base à `generate:index` ci-dessous, qui lui passe `index` en argument. |
 | `generate:index` | … `index` | ✅ | Génère les fichiers `index.ts` de chaque namespace sous `generate/interface/**` à partir des interfaces de `src/interface/`. |
-| `generate:schema` | … `schema` | ⚠️ **Stub** | Affiche `[SCHEMA] Coming soon !` et ne génère rien — la génération de schémas Zod via ce pipeline maison n'est pas encore implémentée (code commenté dans `generate-entities-clean.ts`). Voir aussi `generate:ts-to-zod` plus bas, qui est une voie alternative/parallèle pour ça. |
-| `generate:validator` | … `validator` | ⚠️ **Stub** | Même chose côté validators : `[VALIDATOR] Coming soon !`, no-op. |
-| `generate:all` | `generate:validator` puis `generate:index` | ✅ (équivalent à `generate:index` seul tant que `validator` est un stub) | Raccourci pour lancer plusieurs étapes de génération d'un coup. |
+
+> Les cases `schema`/`validator` de ce générateur maison (`ts-morph`), ainsi que les scripts npm
+> `generate:schema`/`generate:validator`/`generate:all` qui les invoquaient, ont été **retirés** le
+> 2026-12-24 (Groupe 6 de `plan-generation-zod-2026-12-21.md`) : c'était du code mort, jamais
+> terminé (`GenerateValidator`/`InterfaceData.validatorContent()` ne produisaient qu'un schéma vide,
+> `static schema = z.object({})`). La génération des schémas Zod passe désormais entièrement par
+> `generate:ts-to-zod`/`generate:zod` ci-dessous ; les wrappers `Validator` restent écrits à la main
+> (décision actée, voir Groupe 4 tâche 3 du même plan).
 
 ## `== DEV ==`
 
@@ -89,9 +94,10 @@ et produit des artefacts dans `generate/` (dossier gitignoré, jamais committé)
 
 | Script | Commande | Statut | Utilité |
 |---|---|---|---|
-| `generate:configFile` | `node scripts/generateJsonSchema.cjs` | ✅ | Génère à la volée `scripts/ts-to-zod.config.cjs` (une config par interface du projet). Ce fichier est **volontairement non versionné** (gitignoré) — voir commit `a809492` qui l'a retiré du repo intentionnellement. |
-| `generate:ts-to-zod` | `npx ts-to-zod` | ⚠️ **Interactif** | Lance l'outil tiers `ts-to-zod` avec la config générée ci-dessus ; sans argument, affiche un menu de sélection de config (bloquant). Pour un usage scripté/CI : `npx ts-to-zod --all` (toutes les configs) ou `npx ts-to-zod --config=<Nom>` (une seule). Rôle exact dans le pipeline final **pas encore tranché** — voir Groupe 3 du plan de dépendances différées : coexiste avec le générateur maison `ts-morph` (actuellement stub, voir `generate:schema` plus haut). |
+| `generate:configFile` | `node scripts/generateJsonSchema.cjs` | ✅ | Régénère `ts-to-zod.config.cjs` **à la racine** (une entrée par interface réellement exportée par son barrel). Ce fichier est, lui, **versionné** (committé) — c'est l'ancien emplacement `scripts/ts-to-zod.config.cjs`, lui, qui reste gitignoré (obsolète, voir commit `a809492`). |
+| `generate:ts-to-zod` | `npx ts-to-zod` | ⚠️ **Interactif** | Lance l'outil tiers `ts-to-zod` seul, sans la logique de `generate:zod` ci-dessous ; sans argument, affiche un menu de sélection de config (bloquant). Utile pour un essai ponctuel sur une seule entrée (`npx ts-to-zod --config=<Nom>`), mais **pas** la commande à utiliser pour régénérer l'ensemble — voir `generate:zod`. |
 | `generate:ts-to-zod_conf` | `cd scripts && npx ts-to-zod && cd..` | ⚠️ **Interactif** + non portable | Identique au précédent mais exécuté depuis `scripts/` (pertinent si l'outil cherche sa config dans le répertoire courant). La syntaxe `cd..` (sans espace) fonctionne sous `cmd.exe` (shell par défaut de npm sur Windows) mais **casserait sous un shell POSIX** (Linux/macOS/CI Ubuntu) — non utilisé en CI actuellement, donc sans impact aujourd'hui, mais à corriger (`cd ..`) si ce script devait un jour tourner ailleurs que sur un poste Windows. |
+| `generate:zod` | `node scripts/generate-zod.cjs` | ✅ **Pipeline retenu** | Point d'entrée réel pour régénérer les schémas sous `generate/schema/**` (hors `src/`, à titre de vérification secondaire — le schéma à la main sous `src/schema/**` reste la source de vérité, voir `plan-generation-zod-2026-12-21.md`). Lance `ts-to-zod --all --skipValidation` (1ʳᵉ passe, car l'étape de validation de l'outil ne peut tourner qu'une fois tous les fichiers de sortie déjà sur disque), puis valide individuellement chaque entrée sauf celles marquées `skipValidation: true` dans `ts-to-zod.config.cjs` (limitation connue de `ts-to-zod` sur les types importés d'un autre fichier, ex. une énumération `Declarations.X` utilisée dans une interface — voir le plan). Remplace définitivement le générateur maison `ts-morph` (cases `schema`/`validator`, retirées comme code mort le 2026-12-24, voir Groupe 6 du même plan). |
 
 ---
 
