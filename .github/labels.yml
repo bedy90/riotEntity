@@ -1,12 +1,36 @@
-area:interface:
+# Labels spécifiques au projet riotEntity (fusionnés avec le catalogue central
+# bedy90/shared-workflows via le workflow partagé, voir pullrequest-validation.yml).
+- name: "area:interface"
   color: "1D76DB"
   description: "Interfaces DTO et contraintes de validation"
-area:schema:
+- name: "area:schema"
   color: "0E8A16"
   description: "Schémas Zod générés par ts-to-zod"
-area:validator:
+- name: "area:validator"
   color: "5319E7"
   description: "Validateurs Zod générés"
-area:generator:
+- name: "area:generator"
   color: "FBCA04"
   description: "Scripts du pipeline de génération (ts-to-zod, etc.)"
+- name: "area:declaration"
+  color: "C2E0C6"
+  description: "Types, enums et déclarations partagées (RiotHttpStatusCode, enum.ts)"
+
+# Contournement local : le labeler.yml central (bedy90/shared-workflows) référence
+# ces 4 labels, mais son propre labels.yml central ne les définit pas (bug upstream,
+# non corrigé ici à la demande — voir conversation du 2026-12-27). Sans ça, le job
+# labeler planterait avec "Label does not exist" dès qu'une PR touche package.json,
+# un fichier *.spec.ts/*.test.ts, ou une config ESLint/Prettier. À retirer si le
+# dépôt central est corrigé un jour.
+- name: "area:angular"
+  color: "dd0031"
+  description: "Code Angular (non utilisé dans ce projet, présent pour compat. labeler central)"
+- name: "area:tests"
+  color: "fbca04"
+  description: "Fichiers de tests (*.spec.ts, *.test.ts)"
+- name: "dependencies"
+  color: "0366d6"
+  description: "Changements de dépendances (package.json, package-lock.json)"
+- name: "linter"
+  color: "d4c5f9"
+  description: "Configuration ESLint / Prettier"
