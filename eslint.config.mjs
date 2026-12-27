@@ -22,6 +22,7 @@ export default defineConfig([globalIgnores([
     "scripts/**/*",
     "generate/**/*",
     ".shared-rules/**/*",
+    ".central-workflow/**/*",
     ".github/**/*",
     "*.config.mjs",
     "ts-to-zod.config.cjs"
