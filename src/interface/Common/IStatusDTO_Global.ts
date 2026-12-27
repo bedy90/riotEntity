@@ -1,6 +1,6 @@
-import { MaintenanceStatus, IncidentSeverity, Platforms } from '../../index.js';
 import { IContentDTO_Global } from './IContentDTO_Global.js';
 import { IUpdateDTO_Global } from './IUpdateDTO_Global.js';
+import { Declarations } from '../../index.js';
 
 /**
  * Interface IStatusDTO_Global
@@ -15,13 +15,19 @@ export interface IStatusDTO_Global {
 
     /**
      * (Legal values: scheduled; in_progress; complete)
+     * @remarks `Declarations.MaintenanceStatus` (enum centralisé, réutilisable) ; `| string` reste
+     * permissif si Riot ajoute une valeur non listée. Le schéma utilise `z.enum()` —
+     * `ts-to-zod` ne peut pas valider ce champ (limitation de l'outil sur les types importés d'un
+     * autre fichier, voir `ts-to-zod.config.cjs`, entrée `Status_GlobalSchema`,
+     * `skipValidation: true`).
      */
-    maintenance_status: MaintenanceStatus | string;
+    maintenance_status: Declarations.MaintenanceStatus | string;
 
     /**
      * (Legal values: info; warning; critical)
+     * @remarks `Declarations.IncidentSeverity`, voir `maintenance_status` ci-dessus pour la raison.
      */
-    incident_severity: IncidentSeverity | string;
+    incident_severity: Declarations.IncidentSeverity | string;
 
     titles: IContentDTO_Global[];
 
@@ -35,6 +41,7 @@ export interface IStatusDTO_Global {
 
     /**
      * (Legal values: windows; macos; android; ios; ps4; xbone; switch)
+     * @remarks `Declarations.Platforms`, voir `maintenance_status` plus haut pour la raison.
      */
-    platforms: Platforms[] | string[];
+    platforms: (Declarations.Platforms | string)[];
 }

@@ -13,7 +13,7 @@ import { Interfaces } from '../../../index.js';
 export interface ITeamDTO_v5 {
     bans: Interfaces.IBanDTO_v5[];
 
-    objectives: Interfaces.IObjectiveDTO_v5;
+    objectives: Interfaces.IObjectivesDTO_v5;
 
     teamId: number;
 

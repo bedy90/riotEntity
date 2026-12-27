@@ -13,8 +13,8 @@ A simple library for obtaining entities related to the use of Riot's League of L
 - [Installation](#installation)
 - [Login to Github registry package](#login-to-github-registry-package)
 - [How to use](#how-to-use)
-  - [Exemple Javascript](#exemple-javascript)
-  - [Exemple Typescript](#exemple-typescript)
+  - [Typing a DTO](#typing-a-dto)
+  - [Validating a DTO](#validating-a-dto)
 - [League of Legends API](#league-of-legends-api)
   - [API Versions](#api-versions)
 - [Authors](#authors)
@@ -27,7 +27,7 @@ A simple library for obtaining entities related to the use of Riot's League of L
 This is a **Node.js** module available through the npm registry.
 
 Before installing, download and install **Node.js**. 
-Node.js 18.0 or higher is required.
+Node.js 22.0 or higher is required.
 
 If this is a brand new project, make sure to create a package.json first with the `npm init` command.
 
@@ -36,7 +36,7 @@ Require PAT *(Personal access token)* for publish and using the package
 
 1. Create `.npmrc` and add link with github registry
 ```
-@Bedy90:registry=https://npm.pkg.github.com/:_authToken={YOUR PAT}
+@bedy90:registry=https://npm.pkg.github.com/:_authToken={YOUR PAT}
 ```
 
 2. Log on the registry
@@ -54,11 +54,11 @@ npm install @bedy90/riotEntity
 # How to use
 
 1. Install the module
-2. Use exemple for using it
-   
-## Exemple Typescript
+2. Use the typed interfaces for compile-time shape checking, and/or the validators for runtime
+   validation of data coming from the Riot API.
 
-Import the module and try it
+## Typing a DTO
+
 ```ts
 import { IAccountDTO, ISummonerDTO } from '@bedy90/riotentity';
 
@@ -81,6 +81,27 @@ let myObj2: ISummonerDTO = {
 }
 ```
 
+## Validating a DTO
+
+Every entity ships with a Zod-backed validator (`Validators.XxxValidator.validate(obj)`), returning
+a Zod `SafeParseReturnType` (`result.success` + either `result.data` typed as the matching interface,
+or `result.error` with the Zod issues) — useful to validate a raw response from the Riot API at
+runtime, not just at compile time.
+
+```ts
+import { Validators } from '@bedy90/riotentity';
+
+const result = Validators.AccountValidator.validate(rawApiResponse);
+
+if (result.success) {
+    // result.data is typed as Interfaces.IAccountDTO
+    console.log(result.data.puuid);
+} else {
+    // result.error.issues lists every validation failure
+    console.error(result.error.issues);
+}
+```
+
 # League of Legends API
 For more information about Riot's Developer API, please consult the official API access. : [link](https://developer.riotgames.com/apis)
 
@@ -93,14 +114,19 @@ For more information about Riot's Developer API, please consult the official API
 | Clash | ![Static Badge](https://img.shields.io/badge/implemented-v1-blue?style=for-the-badge&label=implemented&labelColor=grey) |
 | League | ![Static Badge](https://img.shields.io/badge/implemented-v4-blue?style=for-the-badge&label=implemented&labelColor=grey) |
 | League-Exp | ![Static Badge](https://img.shields.io/badge/implemented-v4-blue?style=for-the-badge&label=implemented&labelColor=grey) |
-| Lol Challenges | ![Static Badge](https://img.shields.io/badge/notimplemented-v1-red?style=for-the-badge&label=not%20implemented&labelColor=grey) |
-| Lol Status | ![Static Badge](https://img.shields.io/badge/notimplemented-v4-red?style=for-the-badge&label=not%20implemented&labelColor=grey) |
+| Lol Challenges | ![Static Badge](https://img.shields.io/badge/implemented-v1-blue?style=for-the-badge&label=implemented&labelColor=grey) |
+| Lol Status | ![Static Badge](https://img.shields.io/badge/implemented-v4-blue?style=for-the-badge&label=implemented&labelColor=grey) |
+| Match | ![Static Badge](https://img.shields.io/badge/implemented-v5-blue?style=for-the-badge&label=implemented&labelColor=grey) |
 | Spectactor | ![Static Badge](https://img.shields.io/badge/implemented-v4-blue?style=for-the-badge&label=implemented&labelColor=grey) |
 | Summoner | ![Static Badge](https://img.shields.io/badge/implemented-v4-blue?style=for-the-badge&label=implemented&labelColor=grey) |
 | TFTLeague* | ![Static Badge](https://img.shields.io/badge/implemented-v1-blue?style=for-the-badge&label=implemented&labelColor=grey) |
+| TFTMatch | ![Static Badge](https://img.shields.io/badge/implemented-v1-blue?style=for-the-badge&label=implemented&labelColor=grey) |
+| TFTSpectactor* | ![Static Badge](https://img.shields.io/badge/implemented-v5-blue?style=for-the-badge&label=implemented&labelColor=grey) |
+| TFTStatus* | ![Static Badge](https://img.shields.io/badge/implemented-v1-blue?style=for-the-badge&label=implemented&labelColor=grey) |
 | TFTSummoner* | ![Static Badge](https://img.shields.io/badge/implemented-v1-blue?style=for-the-badge&label=implemented&labelColor=grey) |
 
-> *The TFT entity used for summoner and league information is the same as that used for League of Legend.
+> *The TFT entity reuses the same shared (Common) schema as its League of Legends counterpart —
+> summoner, league, spectator and status information.
 
 # Authors
 

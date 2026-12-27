@@ -11,7 +11,8 @@ import { Interfaces } from '../../../index.js';
 export interface IChampionMasteryDTO_v4 {
     /**
     * Player Universal Unique Identifier
-    * @length 78
+    * @minLength 78
+    * @maxLength 78
     */
     puuid: string;
 
@@ -37,11 +38,13 @@ export interface IChampionMasteryDTO_v4 {
 
     /**
      * 	Champion level for specified player and champion combination.
+     * @format int
      */
     championLevel: number;
 
     /**
      * Total number of champion points for this player and champion combination - they are used to determine championLevel.
+     * @format int
      */
     championPoints: number;
 
@@ -50,14 +53,21 @@ export interface IChampionMasteryDTO_v4 {
      */
     championPointsSinceLastLevel: bigint;
 
+    /**
+     * @format int
+     */
     markRequiredForNextLevel: number;
 
+    /**
+     * @format int
+     */
     championSeasonMilestone: number;
 
     nextSeasonMilestone?: Interfaces.INextSeasonMilestonesDTO_v4;
 
     /**
      * 	The token earned for this champion at the current championLevel. When the championLevel is advanced the tokensEarned resets to 0.
+     * @format int
      */
     tokensEarned: number;
 

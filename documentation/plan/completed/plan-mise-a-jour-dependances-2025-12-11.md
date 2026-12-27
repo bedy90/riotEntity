@@ -1,7 +1,8 @@
 # Plan — Mises à jour de dépendances différées (post-stabilisation pipeline)
 
 Contexte : suite à la stabilisation du pipeline `scripts/` (CommonJS) et à l'audit de dépendances du
-2025-12-11 (voir [analyse-projet-2025-12-11.md](analyse-projet-2025-12-11.md)), 5 chantiers restent
+2025-12-11 (voir [analyse-projet-2025-12-11.md](analyse-projet-2025-12-11.md), dans le même dossier
+`documentation/plan/completed/`), 5 chantiers restent
 ouverts (le 5e ajouté le 2025-12-12, suite à l'investigation sur le support `require()`/CommonJS pour
 les consommateurs tiers du package publié). `typescript` 7.x et `chalk` 5/6 sont volontairement
 exclus (voir section « Exclus » en bas) — pas de bénéfice ou écosystème pas prêt.

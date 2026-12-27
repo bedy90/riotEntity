@@ -6,8 +6,6 @@ export enum ImportTypes {
   
   export enum NamespaceIndexTypes {
     INTERFACE = 0,
-    CLASSES = 1,
-    VALIDATOR = 2
   }
   
   export enum ValidationTypes {

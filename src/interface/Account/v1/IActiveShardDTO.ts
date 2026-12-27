@@ -9,9 +9,10 @@
 export interface IActiveShardDTO_v1 {
     /**
      * Encrypted PUUID. Exact length of 78 characters.
-     * @length 78
+     * @minLength 78
+     * @maxLength 78
      */
-    puuid: number;
+    puuid: string;
 
     /**
      * lor or val

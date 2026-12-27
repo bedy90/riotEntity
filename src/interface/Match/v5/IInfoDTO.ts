@@ -1,6 +1,6 @@
 // eslint-disable max-len
 // eslint-disable no-shadow
-import { Interfaces } from '../../../index.js';
+import { Interfaces, Declarations } from '../../../index.js';
 
 /**
  * Interface IInfoDTO
@@ -40,8 +40,12 @@ export interface IInfoDTO_v5 {
 
     /**
      * Refer to the Game Constants documentation.
+     * @remarks `Declarations.GameMode` (enum centralisé, réutilisable) ; `| string` reste permissif
+     * si Riot ajoute une valeur non listée. Le schéma utilise `z.enum()` — `ts-to-zod` ne peut
+     * pas valider ce champ (limitation de l'outil sur les types importés d'un autre fichier, voir
+     * `ts-to-zod.config.cjs`, entrée `Match_InfoSchema`, `skipValidation: true`).
      */
-    gameMode: string;
+    gameMode: Declarations.GameMode | string;
 
     gameName: string;
 
@@ -50,7 +54,10 @@ export interface IInfoDTO_v5 {
      */
     gameStartTimestamp: bigint;
 
-    gameType: string;
+    /**
+     * @remarks `Declarations.GameType`, voir `gameMode` ci-dessus pour la raison.
+     */
+    gameType: Declarations.GameType | string;
 
     /**
      * The first two parts can be used to determine the patch a game was played on.

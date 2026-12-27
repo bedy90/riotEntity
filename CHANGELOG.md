@@ -27,8 +27,8 @@ This approach allows us to track changes and updates to the project over time.
 
 <details>
   <summary><strong>Types of changes</strong></summary>
-Changelog entries are classified using the following labels _(from [keep-a-changelog](http://keepachangelog.com/)_):
 
+Changelog entries are classified using the following labels _(from [keep-a-changelog](http://keepachangelog.com/)_):
 - `Added` for new features.
 - `Changed` for changes in existing functionality.
 - `Deprecated` for soon-to-be removed features.
@@ -38,13 +38,34 @@ Changelog entries are classified using the following labels _(from [keep-a-chang
 
 </details>
 
+## [2026.1.2] - 2026-12-27
 <details>
-  <summary><strong>Unreleased</strong></summary>
+  <summary>Version 2026.1.2</summary>
 
-  ### Upcoming
-  - Zod schema
-  - Zod validator
-  - Missing interface
+### Added
+- Zod-based schema and validator generation (via `ts-to-zod`) for Clash, Match, TFT, LOL Challenges/Status, Spectator and the shared Common types, replacing the previous custom generator
+- GitHub labels (`area:interface`, `area:schema`, `area:validator`, `area:generator`, `area:declaration`) and matching labeler rules for the new areas
+- Dual-format CommonJS + ESM package build (`tsup`), now the official build step before npm publish, with conditional `exports` and a build guard ensuring the `.cjs`/`.d.cts` files are present
+
+### Changed
+- **BREAKING:** the package's `main` field now points to the CommonJS build (`build/index.cjs`) instead of the previous ESM build (`build/index.js`); a consumer reading `main` directly (bypassing `exports`) will now load the CJS build instead of ESM
+- Enriched DTO interfaces with validation constraints to drive the Zod generation
+- Upgraded `ts-to-zod` (3 → 5) and `ts-morph` (25 → 28)
+- Adopted the organization's shared `pr-analysis.yml` workflow (security/quality/labeler) for PR validation; lint and build remain local blocking jobs; the previous custom PR workflow is archived (disabled, kept for reference)
+- Reorganized `documentation/` into `plan/` and `plan/completed`
+- Updated the README and removed outdated validator documentation
+
+### Fixed
+- Removed a dead error branch on optional fields in generated schemas
+- Corrected grammar in the global Zod error map's default messages (`not a/an <type>`), and stopped it from silently overriding a host application's own `customError` configuration
+- Fixed the `labels.yml` format (map → list) required by the shared workflow's label merge
+
+### Removed
+- The custom schema/validator generator (dead code), replaced by `ts-to-zod`
+
+### Security
+- Upgraded the `jest` ecosystem (29 → 30) and `jest-junit` (16 → 17), fixing a moderate `npm audit` vulnerability in `uuid`
+
 </details>
 
 ## [2026.1.1] - 2026-12-20

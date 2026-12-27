@@ -6,31 +6,48 @@ const packageJson = require('../package.json');
 // Faire une copie du package.json
 const prodPackage = { ...packageJson };
 
-const filePath = path.join(__dirname, '..', 'build', 'package.json');
+const buildDir = path.join(__dirname, '..', 'build');
+const filePath = path.join(buildDir, 'package.json');
+
+// Garde-fou : build:full (tsc seul) ne produit que l'ESM (.js) — pas de .cjs/.d.cts.
+// Publier ce build-là casserait require() pour les consommateurs CommonJS. On
+// vérifie donc que le build dual-format (tsup, via build:tsup_pack_rim) a bien
+// tourné avant d'écrire un package.json qui référence des fichiers .cjs/.d.cts.
+const requiredFiles = ['index.js', 'index.cjs', 'index.d.ts', 'index.d.cts', 'riotentity.js', 'riotentity.cjs', 'riotentity.d.ts', 'riotentity.d.cts'];
+const missingFiles = requiredFiles.filter((file) => !fs.existsSync(path.join(buildDir, file)));
+if (missingFiles.length > 0) {
+  console.error('(PROD) package.json non généré : fichier(s) manquant(s) dans build/ :', missingFiles.join(', '));
+  console.error('Le build dual-format (CJS + ESM) est requis. Lancez « npm run build:tsup_pack_rim » (pas build:full) avant build:package.');
+  process.exit(1);
+}
 
 // Supprimer les devDependencies
 delete prodPackage.devDependencies;
 
-// Vérifier et modifier les chemins dans "exports"
-if (prodPackage.exports) {
-  for (const key in prodPackage.exports) {
-    const exportEntry = prodPackage.exports[key];
-    if (typeof exportEntry === 'object' && exportEntry !== null) {
-      for (const subKey of ['import', 'types', 'require', 'default']) {
-        if (exportEntry[subKey]) {
-          exportEntry[subKey] = exportEntry[subKey].replace('/build/', '/');
-        }
-      }
+// Réécrit récursivement tous les chemins "./build/..." en "./..." (les exports
+// sont maintenant imbriqués par condition : import/require -> types/default)
+function rewriteBuildPaths(node) {
+  if (typeof node === 'string') {
+    return node.replace('/build/', '/');
+  }
+  if (typeof node === 'object' && node !== null) {
+    for (const key in node) {
+      node[key] = rewriteBuildPaths(node[key]);
     }
   }
+  return node;
+}
+
+if (prodPackage.exports) {
+  prodPackage.exports = rewriteBuildPaths(prodPackage.exports);
 }
 
 // Autres modifications souhaitées, par exemple :
 prodPackage.scripts = {
-  start: 'node index.js',
+  start: 'node index.cjs',
 };
 
-prodPackage.main = 'index.js';
+prodPackage.main = 'index.cjs';
 prodPackage.module = 'index.js';
 prodPackage.types = 'index.d.ts';
 prodPackage.files = ['**', 'changelog.md', 'readme.md'];
