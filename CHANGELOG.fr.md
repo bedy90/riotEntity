@@ -38,6 +38,36 @@ Les entrées du changelog sont classées selon les libellés suivants _(d'après
 
 </details>
 
+## [2026.1.2] - 2026-12-27
+<details>
+  <summary>Version 2026.1.2</summary>
+
+### Ajouté
+- Génération des schémas et validateurs Zod (via `ts-to-zod`) pour Clash, Match, TFT, LOL Challenges/Status, Spectator et les types Common partagés, en remplacement de l'ancien générateur maison
+- Labels GitHub (`area:interface`, `area:schema`, `area:validator`, `area:generator`, `area:declaration`) et règles de labeler correspondantes pour les nouvelles zones
+- Build du package en double format CommonJS + ESM (`tsup`), devenu l'étape de build officielle avant publication npm, avec des `exports` conditionnels et un garde-fou vérifiant la présence des fichiers `.cjs`/`.d.cts`
+
+### Modifié
+- **Changement majeur (breaking) :** le champ `main` du package pointe désormais vers le build CommonJS (`build/index.cjs`) au lieu de l'ancien build ESM (`build/index.js`) ; un consommateur qui lit `main` directement (en ignorant `exports`) chargera désormais le build CJS plutôt que l'ESM
+- Enrichissement des interfaces DTO de contraintes de validation pour piloter la génération Zod
+- Mise à jour de `ts-to-zod` (3 → 5) et `ts-morph` (25 → 28)
+- Adoption du workflow partagé de l'organisation `pr-analysis.yml` (sécurité/qualité/labeler) pour la validation des PR ; lint et build restent des jobs bloquants locaux ; l'ancien workflow de validation PR custom est archivé (désactivé, conservé pour référence)
+- Réorganisation de `documentation/` en `plan/` et `plan/completed`
+- Mise à jour du README et retrait de la documentation validator obsolète
+
+### Corrigé
+- Retrait d'une branche d'erreur morte sur les champs optionnels dans les schémas générés
+- Correction de la grammaire des messages par défaut de la map d'erreur Zod globale (`not a/an <type>`), et arrêt de l'écrasement silencieux d'une configuration `customError` déjà définie par une application hôte
+- Correction du format de `labels.yml` (map → liste) requis par la fusion du workflow partagé
+
+### Supprimé
+- L'ancien générateur maison de schémas/validateurs (code mort), remplacé par `ts-to-zod`
+
+### Sécurité
+- Mise à jour de l'écosystème `jest` (29 → 30) et de `jest-junit` (16 → 17), corrigeant une vulnérabilité modérée `npm audit` dans `uuid`
+
+</details>
+
 ## [2026.1.1] - 2026-12-20
 <details>
   <summary>Version 2026.1.1</summary>
