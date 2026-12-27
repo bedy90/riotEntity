@@ -128,14 +128,6 @@ export class InterfaceData {
         return className.replace('DTO', '');
     }
 
-    getValidatorClassesName(withVersion: boolean = true): string {
-        // let className : string = this.getClassesNameWithoutVersion(); // this.getClassName().substring(0, this.getClassName().lastIndexOf("_"));
-        // className = className.replace('DTO', '');
-
-        // return `${className}Validator`;
-        return `${this.getClassesNameWithoutDTO(withVersion)}Validator`;
-    }
-
     // ******************************************
     // Filename  getters
     // ******************************************
@@ -172,33 +164,6 @@ export class InterfaceData {
 
         classContent.push(this.#generateProperties());
         classContent.push('}\n'); // add /n for add a empty line EOF
-
-        // Utiliser \r\n pour les fins de ligne Windows CR LF
-        // return classContent.join(`\r\n`);
-
-        // Utiliser \n pour les fins de ligne Unix LF
-        return classContent.join('\n');
-    }
-
-    validatorContent(): string {
-        if (!this.headerInfo) {
-            throw new Error('HeaderInfo can\'t be null');
-        }
-
-        const classContent: string[] = [];
-        classContent.push(...this.imports);
-        classContent.push(this.jdocHeader); // Avoir un Header différent our le validateur
-        classContent.push(`export class ${this.getValidatorClassesName()} {\n`);
-
-        classContent.push(`\tstatic schema = z.object({});\n`);
-        // classContent.push(this.#generateProperties());
-
-        classContent.push(`\tstatic validate(obj: any): ZodSafeParseResult<any> {`);
-        // classContent.push(`\t\treturn AccountValidator.schema.safeParse(obj);`);
-        classContent.push(`\t\treturn this.schema.safeParse(obj);`);
-        classContent.push(`\t}`);
-
-        classContent.push('\n}\n');
 
         // Utiliser \r\n pour les fins de ligne Windows CR LF
         // return classContent.join(`\r\n`);

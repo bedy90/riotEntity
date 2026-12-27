@@ -35,9 +35,6 @@
     "== Generator ==": "",
     "generate": "npx ts-node -P tsconfig.scripts.json scripts/generate-entities-clean.ts",
     "generate:index": "npx rimraf ./generate/interface && npx ts-node -P tsconfig.scripts.json scripts/generate-entities-clean.ts index",
-    "generate:schema": "npx rimraf ./generate/interface && npx ts-node -P tsconfig.scripts.json scripts/generate-entities-clean.ts schema",
-    "generate:validator": "npx ts-node -P tsconfig.scripts.json scripts/generate-entities-clean.ts validator",
-    "generate:all": "npm run generate:validator && npm run generate:index",
     "== DEV ==": "",
     "npm:refreshLock": "npm i --package-lock-only",
     "npm:unUsedPackage": "npm prune",
@@ -61,7 +58,7 @@
     "== 2025 ts-to-zod ==": "",
     "generate:configFile": "node scripts/generateJsonSchema.cjs",
     "generate:ts-to-zod": "npx ts-to-zod",
-    "generate:ts-to-zod_conf": "cd scripts && npx ts-to-zod && cd.."
+    "generate:zod": "node scripts/generate-zod.cjs"
   },
   "files": [
     "build/**/*",

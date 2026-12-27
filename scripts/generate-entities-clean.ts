@@ -7,7 +7,6 @@ import { NamespaceIndexTypes } from './common/commonTypes';
 import { InterfaceData } from './entities/interfaceData-clean';
 import { GenerateIndex } from './index/generate-index';
 import { InterfaceParser } from './interface-parser';
-import { GenerateValidator } from './index/generate-validator';
 
 
 export class Generator {
@@ -47,18 +46,6 @@ export class Generator {
   }
 
   /**
-   * Generate Validator files from interface
-   * @param filesFolderPath 
-   * @param type 
-   */
-  processValidator(filesFolderPath: string[], type: NamespaceIndexTypes) {
-    this.#initializeInterfaceParser(filesFolderPath, type);
-
-    let generator: GenerateValidator = new GenerateValidator(this.entitiesData);
-    generator.processValidatorFiles(NamespaceIndexTypes.VALIDATOR);
-  }
-
-  /**
    * Initialise the InterfaceParser and parse all interface files
    * @param folderPath 
    * @param namespaceType 
@@ -85,23 +72,11 @@ switch (firstArgs) {
     console.log(logType.INDEX, 'Generation of interface indexes from interfaces is now complete');
     break;
 
-  case '2':
-  case 'schema':
-    console.log(logType.SCHEMA, 'Coming soon !');
-
-    // console.log(logType.SCHEMA, 'Generation of validation schemas from main interfaces.');
-    // // mainGenerator.processValidator(['src/interface/**/*.ts', '!src/interface/**/index.ts'], NamespaceIndexTypes.VALIDATOR);
-    // console.log(logType.SCHEMA, 'Generation of validations classes from interfaces is now complete');
-    break;
-
-  case '3':
-  case 'validator':
-    console.log(logType.VALIDATOR, 'Coming soon !');
-    // console.log(logType.VALIDATOR, 'Generation of validations classes from main interfaces.');
-    // // console.warn(logType.CLASS, 'The process has been deactivated.');
-    // mainGenerator.processValidator(['src/interface/**/*.ts', '!src/interface/**/index.ts'], NamespaceIndexTypes.VALIDATOR);
-    // console.log(logType.VALIDATOR, 'Generation of validations classes from interfaces is now complete');
-    break;
+  // La génération des schémas Zod ne passe plus par ce générateur maison (jamais terminé,
+  // cases 'schema'/'validator' retirées comme code mort — voir Groupe 6 de
+  // plan-generation-zod-2026-12-21.md). Le pipeline réel est `npm run generate:zod`
+  // (scripts/generate-zod.cjs, basé sur `ts-to-zod`) ; les wrappers Validator restent écrits
+  // à la main (décision actée, voir Groupe 4 tâche 3 du même plan).
 
   default:
     console.log(logType.INFORMATION, `Invalid parameters : "${firstArgs}"`);

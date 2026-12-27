@@ -37,6 +37,8 @@ export interface ICurrentGameParticipant_Global {
 
     /**
      * 	The encrypted puuid of this participant
+     * @minLength 78
+     * @maxLength 78
      */
     puuid: string;
 

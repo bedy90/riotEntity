@@ -9,7 +9,8 @@
 export interface IAccountRegionDTO_v1 {
     /**
      * Player Universal Unique Identifier
-     * @length 78
+     * @minLength 78
+     * @maxLength 78
      */
     puuid: string;
 

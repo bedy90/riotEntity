@@ -42,7 +42,10 @@ export interface IParticipantDTO_v1 {
      */
     players_eliminated: number;
 
-    // TODO
+    /**
+     * @minLength 78
+     * @maxLength 78
+     */
     puuid: string;
 
     /**

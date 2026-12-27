@@ -1,6 +1,7 @@
 import { IBannedChampion_Global } from './IBannedChampion_Global.js';
 import { ICurrentGameParticipant_Global } from './ICurrentGameParticipant_Global.js';
 import { IObserver_Global } from './IObserver_Global.js';
+import { Declarations } from '../../index.js';
 
 /**
  * Interface ICurrentGameInfo_Global
@@ -17,8 +18,13 @@ export interface ICurrentGameInfo_Global {
 
     /**
      * The game type
+     * @remarks `Declarations.GameType` (enum centralisé, réutilisable, cf. `IFeaturedGameInfo_Global`
+     * qui documente le même champ) ; `| string` reste permissif si Riot ajoute une valeur non listée.
+     * Le schéma utilise `z.enum()` — `ts-to-zod` ne peut pas valider ce champ (limitation de
+     * l'outil sur les types importés d'un autre fichier, voir `ts-to-zod.config.cjs`, entrée
+     * `CurrentGameInfo_GlobalSchema`, `skipValidation: true`).
      */
-    gameType: string;
+    gameType: Declarations.GameType | string;
 
     /**
      * The game start time represented in epoch milliseconds
@@ -42,8 +48,9 @@ export interface ICurrentGameInfo_Global {
 
     /**
      * The game mode
+     * @remarks `Declarations.GameMode`, voir `gameType` ci-dessus pour la raison.
      */
-    gameMode: string;
+    gameMode: Declarations.GameMode | string;
 
     /**
      * 	Banned champion information
