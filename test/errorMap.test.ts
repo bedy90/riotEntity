@@ -111,7 +111,7 @@ describe('Global Zod error map (src/schema/errorMap.ts)', () => {
         const result = Probe.safeParse('not an object');
 
         expect(result.success).toBe(false);
-        expect(result.error?.message).toContain('not a object');
+        expect(result.error?.message).toContain('not an object');
     });
 
     test('a local message still wins over the global map', () => {
