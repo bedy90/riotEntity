@@ -1,3 +1,5 @@
+import { Declarations } from '../../../index.js';
+
 /**
  * Interface IActiveShardDTO
  *
@@ -8,11 +10,13 @@
  */
 export interface IActiveShardDTO_v1 {
     /**
-     * Encrypted PUUID. Exact length of 78 characters.
-     * @minLength 78
-     * @maxLength 78
+     * Encrypted PUUID.
+     * @remarks `Declarations.Puuid` (type partagé, bornes définies une seule fois). Le schéma
+     * utilise `z.string().length(78)` — `ts-to-zod` ne peut pas valider ce champ (limitation de
+     * l'outil sur les types importés d'un autre fichier, voir `ts-to-zod.config.cjs`, entrée
+     * `ActiveShardSchema`, `skipValidation: true`).
      */
-    puuid: string;
+    puuid: Declarations.Puuid;
 
     /**
      * lor or val

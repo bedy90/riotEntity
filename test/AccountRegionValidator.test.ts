@@ -3,7 +3,7 @@ import { Interfaces, Validators } from '../src/index';
 
 describe('Has a valid AccountRegionDTO - Validate using validator', () => {
 
-    test('Using JSON object is valid', () => {
+    test('Using an untyped JSON object, is valid', () => {
         const jsonObject = {
             puuid: 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEaoZZGdKD-qgYbMPK42jg',
             gameName: 'gameName',
@@ -16,14 +16,14 @@ describe('Has a valid AccountRegionDTO - Validate using validator', () => {
         expect(result.success).toBe(true);
     });
 
-    test('Using interface version, is valid', () => {
-        const intBySpecificVersion: Interfaces.IAccountRegionDTO_v1 = {
+    test('Using a typed JSON object, is valid', () => {
+        const jsonObject: Interfaces.IAccountRegionDTO_v1 = {
             puuid: 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEaoZZGdKD-qgYbMPK42jg',
             gameName: 'gameName',
             region: 'NA',
         };
 
-        let result: any = Validators.AccountRegionValidator.validate(intBySpecificVersion);
+        let result: any = Validators.AccountRegionValidator.validate(jsonObject);
 
         expect(result).not.toBeNull();
         expect(result.success).toBe(true);
@@ -33,7 +33,7 @@ describe('Has a valid AccountRegionDTO - Validate using validator', () => {
 
 describe('Has an invalid AccountRegionDTO - Validate using validator', () => {
 
-    test('Using a another JSON Object struct, invalid data', () => {
+    test('Using an untyped JSON object with wrong struct, invalid data', () => {
         const jsonObject = {
             id: 'abc',
         };
@@ -45,7 +45,7 @@ describe('Has an invalid AccountRegionDTO - Validate using validator', () => {
         expect(result.error).not.toBeNull();
     });
 
-    test('Using an incomplete JSON Object, invalid data', () => {
+    test('Using an untyped JSON object missing a required field, invalid data', () => {
         const jsonObject = {
             puuid: 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEaoZZGdKD-qgYbMPK42jg',
             gameName: 'gameName',
@@ -59,8 +59,10 @@ describe('Has an invalid AccountRegionDTO - Validate using validator', () => {
         expect(result.error?.message).toContain('region is required');
     });
 
-    test('Using an invalid puuid length, invalid data', () => {
-        const jsonObject = {
+    // 'tooShort' is still a valid TS string, so this fixture can be typed - it's Zod's
+    // `.length(78)` refinement, not the static type, that rejects it.
+    test('Using a typed JSON object with an invalid puuid length, invalid data', () => {
+        const jsonObject: Interfaces.IAccountRegionDTO_v1 = {
             puuid: 'tooShort',
             gameName: 'gameName',
             region: 'NA',
@@ -74,7 +76,7 @@ describe('Has an invalid AccountRegionDTO - Validate using validator', () => {
         expect(result.error?.message).toContain('Must be 78 characters long');
     });
 
-    test('Using puuid/gameName/region typed as a number, invalid data', () => {
+    test('Using an untyped JSON object with puuid/gameName/region typed as a number, invalid data', () => {
         const wrongPuuid = {
             puuid: 123,
             gameName: 'gameName',

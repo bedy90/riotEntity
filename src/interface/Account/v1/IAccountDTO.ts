@@ -1,3 +1,5 @@
+import { Declarations } from '../../../index.js';
+
 /**
  * Interface IAccountDTO
  *
@@ -8,27 +10,25 @@
  */
 export interface IAccountDTO_v1 {
     /**
-     * Player Universal Unique Identifier
-     * @minLength 78
-     * @maxLength 78
+     * Player Universal Unique Identifier.
+     * @remarks `Declarations.Puuid` (type partagé, bornes définies une seule fois). Le schéma
+     * utilise `z.string().length(78)` — `ts-to-zod` ne peut pas valider ce champ (limitation de
+     * l'outil sur les types importés d'un autre fichier, voir `ts-to-zod.config.cjs`, entrée
+     * `AccountSchema`, `skipValidation: true`).
      */
-    puuid: string;
+    puuid: Declarations.Puuid;
 
     /**
      * This field may be excluded from the response if the account doesn't have a gameName.
      * Do not use the # symbol. This is the separator between Game Name and Tagline.
-     * @minLength 3
-     * @maxLength 16
-     * @remarks taille non documentée officiellement par l'API, mais confirmée empiriquement (vérifié 2026-12-21)
+     * @remarks `Declarations.GameName`, voir `puuid` ci-dessus pour la raison.
      */
-    gameName?: string;
+    gameName?: Declarations.GameName;
 
     /**
      * This field may be excluded from the response if the account doesn't have a tagLine.
      * [Any Unicode letter is supported]
-     * @minLength 3
-     * @maxLength 5
-     * @remarks taille non documentée officiellement par l'API, mais confirmée empiriquement (vérifié 2026-12-21)
+     * @remarks `Declarations.TagLine`, voir `puuid` ci-dessus pour la raison.
      */
-    tagLine?: string;
+    tagLine?: Declarations.TagLine;
 }
