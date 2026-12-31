@@ -1,0 +1,30 @@
+import { z } from 'zod';
+import { Interfaces } from '../../../index.js';
+
+export const ChampionStatsSchema_v5 = z.object({
+    abilityHaste: z.number().int(),
+    abilityPower: z.number().int(),
+    armor: z.number().int(),
+    armorPen: z.number().int(),
+    armorPenPercent: z.number().int(),
+    attackDamage: z.number().int(),
+    attackSpeed: z.number().int(),
+    bonusArmorPenPercent: z.number().int(),
+    bonusMagicPenPercent: z.number().int(),
+    ccReduction: z.number().int(),
+    cooldownReduction: z.number().int(),
+    health: z.number().int(),
+    healthMax: z.number().int(),
+    healthRegen: z.number().int(),
+    lifesteal: z.number().int(),
+    magicPen: z.number().int(),
+    magicPenPercent: z.number().int(),
+    magicResist: z.number().int(),
+    movementSpeed: z.number().int(),
+    omnivamp: z.number().int(),
+    physicalVamp: z.number().int(),
+    power: z.number().int(),
+    powerMax: z.number().int(),
+    powerRegen: z.number().int(),
+    spellVamp: z.number().int(),
+}).strict() satisfies z.ZodType<Interfaces.IChampionStatsDTO_v5>;

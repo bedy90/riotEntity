@@ -1,24 +1,23 @@
-// import { Interfaces } from '../../../index.js';
+import { Interfaces } from '../../../index.js';
 
 /**
  * Interface ITimelineDTO
  *
+ * GET /lol/match/v5/matches/{matchId}/timeline
+ *
  * @namespace Match
  * @version v5
  * @name ITimelineDTO
- * @NotImplemented
  * @strict
  */
-// /* eslint-disable-next-line @typescript-eslint/no-empty-interface */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ITimelineDTO_v5 {
     /**
-     * Match metadata
+     * Match metadata.
      */
-    // metadata: Interfaces.IMetadataTimeLineDTO;
+    metadata: Interfaces.IMetadataTimeLineDTO_v5;
 
     /**
      * Match info.
      */
-    // info: Interfaces.InfoTimeLineDTO;
+    info: Interfaces.IInfoTimeLineDTO_v5;
 }
