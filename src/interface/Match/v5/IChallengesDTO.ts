@@ -7,7 +7,11 @@
  * @strict
  */
 export interface IChallengesDTO_v5 {
-    AssistStreakCount: number;
+    /**
+     * @remarks Nom de champ réel côté Riot : `12AssistStreakCount` (préfixé d'un chiffre, donc
+     * entre guillemets ici — un identifiant JS/TS ne peut pas commencer par un chiffre).
+     */
+    '12AssistStreakCount': number;
 
     baronBuffGoldAdvantageOverThreshold: number;
 

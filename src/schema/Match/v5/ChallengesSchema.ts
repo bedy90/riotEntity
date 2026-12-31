@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { Interfaces } from '../../../index.js';
 
 export const ChallengesSchema_v5 = z.object({
-    AssistStreakCount: z.number(),
+    '12AssistStreakCount': z.number(),
     baronBuffGoldAdvantageOverThreshold: z.number(),
     controlWardTimeCoverageInRiverOrEnemyHalf: z.number(),
     earliestBaron: z.number(),
