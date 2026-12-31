@@ -1,4 +1,4 @@
-import { Interfaces } from '../../../index.js';
+import { Interfaces, Declarations } from '../../../index.js';
 
 /**
  * Interface IChampionMasteryDTO
@@ -10,11 +10,13 @@ import { Interfaces } from '../../../index.js';
  */
 export interface IChampionMasteryDTO_v4 {
     /**
-    * Player Universal Unique Identifier
-    * @minLength 78
-    * @maxLength 78
-    */
-    puuid: string;
+     * Player Universal Unique Identifier.
+     * @remarks `Declarations.Puuid` (type partagé, bornes définies une seule fois). Le schéma
+     * utilise `z.string().length(78)` — `ts-to-zod` ne peut pas valider ce champ (limitation de
+     * l'outil sur les types importés d'un autre fichier, voir `ts-to-zod.config.cjs`, entrée
+     * `ChampionMasterySchema`, `skipValidation: true`).
+     */
+    puuid: Declarations.Puuid;
 
     /**
      * Number of points needed to achieve next level. Zero if player reached maximum champion level for this champion.

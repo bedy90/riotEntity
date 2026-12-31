@@ -6,7 +6,7 @@ import { Interfaces, Validators } from '../src/index';
 
 describe('Has a valid AccountDTO - Validate using validator', () => {
 
-    test('Using JSON object is valid', () => {
+    test('Using an untyped JSON object, is valid', () => {
         const jsonObject = {
             gameName: 'gameName',
             puuid: 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEaoZZGdKD-qgYbMPK42jg',
@@ -20,7 +20,7 @@ describe('Has a valid AccountDTO - Validate using validator', () => {
 
     });
 
-    test('Using union type, is valid', () => {
+    test('Using a typed JSON object (union type), is valid', () => {
         const intByUnionType: Interfaces.IAccountDTO = {
             gameName: 'gameName',
             puuid: 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEaoZZGdKD-qgYbMPK42jg',
@@ -33,24 +33,11 @@ describe('Has a valid AccountDTO - Validate using validator', () => {
         expect(result.success).toBe(true);
     });
 
-    test('Using interface version, is valid', () => {
-        const intBySpecificVersion: Interfaces.IAccountDTO_v1 = {
-            gameName: 'gameName',
-            puuid: 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEaoZZGdKD-qgYbMPK42jg',
-            tagLine: 'tag',
-        };
-
-        let result: any = Validators.AccountValidator.validate(intBySpecificVersion);
-
-        expect(result).not.toBeNull();
-        expect(result.success).toBe(true);
-    });
-
     // gameName/tagLine are optional per Riot's API docs ("This field may be excluded from the
     // response if the account doesn't have a gameName/tagLine") and per IAccountDTO_v1 itself
     // (gameName?/tagLine?) - the schema must accept their absence.
     test('Missing optional gameName/tagLine is still valid', () => {
-        const jsonObject = {
+        const jsonObject: Interfaces.IAccountDTO_v1 = {
             puuid: 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEaoZZGdKD-qgYbMPK42jg',
         };
 

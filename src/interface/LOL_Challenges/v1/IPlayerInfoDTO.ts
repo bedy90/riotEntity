@@ -1,65 +1,4 @@
-/**
- * Interface IChallengeInfo
- *
- * @namespace LoL_Challenges
- * @version v1
- * @name IChallengeInfo
- * @NotImplemented
- * @strict
- */
-export interface IChallengeInfo_v1 {
-    challengeId: number; // Ex: 0
-    percentile: number; //  0.006;
-    level: string; // "DIAMOND";
-    value: number; //  14165;
-    achievedTime: number; // 1706668297146
-}
-
-
-/**
- * Interface IChallengePoint
- *
- * @namespace LoL_Challenges
- * @version v1
- * @name IChallengePoint
- * @NotImplemented
- * @strict
- */
-export interface IChallengePoint_v1 {
-    level: string;
-    current: number;
-    max: number;
-    percentile: number;
-}
-
-
-/**
- * Interface IPlayerClientPreference
- *
- * @namespace LoL_Challenges
- * @version v1
- * @name IPlayerClientPreference
- * @NotImplemented
- * @strict
- */
-export interface IPlayerClientPreference_v1 {
-    /*
-      "bannerAccent": "2";
-            "title": "";
-            "challengeIds": [
-                600006;
-                302105;
-                2023018
-            ];
-            "crestBorder": "1";
-            "prestigeCrestBorderLevel": 500
-    */
-    bannerAccent: number;
-    title: string;
-    challengeIds: number[];
-    crestBorder: number;
-    prestigeCrestBorderLevel: number;
-}
+import { Interfaces } from '../../../index.js';
 
 /**
  * Interface IPlayerInfoDTO
@@ -67,15 +6,19 @@ export interface IPlayerClientPreference_v1 {
  * @namespace LoL_Challenges
  * @version v1
  * @name IPlayerInfoDTO
- * @NotImplemented
+ * @prefix LOL_
  * @strict
  */
 export interface IPlayerInfoDTO_v1 {
-    challenges: IChallengeInfo_v1[];
+    challenges: Interfaces.ILOL_ChallengeInfoDTO_v1[];
 
-    preferences: IPlayerClientPreference_v1;
+    preferences: Interfaces.ILOL_PlayerClientPreferencesDTO_v1;
 
-    totalPoints: IChallengePoint_v1;
+    totalPoints: Interfaces.ILOL_ChallengePointDTO_v1;
 
-    categoryPoints: Map<string, IChallengePoint_v1>;
+    /**
+     * @remarks `Record` (et non `Map`) : voir `localizedNames` dans `IChallengeConfigInfoDTO` pour
+     * la raison (la réponse de l'API Riot est du JSON désérialisé, jamais une vraie instance `Map`).
+     */
+    categoryPoints: Record<string, Interfaces.ILOL_ChallengePointDTO_v1>;
 }

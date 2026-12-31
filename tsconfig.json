@@ -1,18 +1,21 @@
 {
   "compilerOptions": {
     "target": "es2022",
+    // "module": "NodeNext" implies esModuleInterop + allowSyntheticDefaultImports = true;
+    // if module ever changes away from Node16/Node18/Node20/NodeNext/Preserve, re-add them explicitly.
     "module": "NodeNext",
     "rootDir": "./src",
     "moduleResolution": "nodenext",
     "outDir": "./build",
     "declaration": true,
-    "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
-    "allowSyntheticDefaultImports": true,
     "strict": true,
     "noImplicitAny": true,
     "skipLibCheck": true,
+    // supprime l'avertissement de dépréciation sur `baseUrl` (dépréciée depuis TS 5.0, retirée en
+    // TS 7.0 — voir https://aka.ms/ts6) ; encore nécessaire ici pour les alias `@/riotentity*`
+    "ignoreDeprecations": "5.0",
     "baseUrl": "./src",
     "paths": {
       "@/riotentity": ["riotentity"],

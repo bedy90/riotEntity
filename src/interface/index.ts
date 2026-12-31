@@ -6,6 +6,7 @@ export * from './Clash/index.js';
 export * from './League/index.js';
 export * from './LeagueExp/index.js';
 export * from './LOL_Challenges/index.js';
+export * from './LOL_RSO_Match/index.js';
 export * from './LOL_Status/index.js';
 export * from './Match/index.js';
 export * from './Spectactor/index.js';

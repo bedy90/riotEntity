@@ -1,18 +1,13 @@
 import { z } from 'zod';
 import { Interfaces } from '../../../index.js';
+import { PuuidSchema } from '../../Common/Fields/PuuidSchema.js';
+import { GameNameSchema } from '../../Common/Fields/GameNameSchema.js';
+import { TagLineSchema } from '../../Common/Fields/TagLineSchema.js';
 
 export const AccountSchema_v1 = z.object({
-    puuid: z.string({ error: (issue) => issue.input === undefined ? 'puuid is required' : 'not a string' })
-        .length(78, { message: 'puuid : Must be 78 characters long' })
-        .nonempty({ message: 'puuid is required' }),
-    gameName: z.string({ error: 'not a string' })
-        .min(3, { message: 'gameName : Must be 3 or more characters long' })
-        .max(16, { message: 'gameName : Must be 16 or fewer characters long' })
-        .nonempty({ message: 'gameName is required' }).optional(),
-    tagLine: z.string({ error: 'not a string' })
-        .min(3, { message: 'tagLine : Must be 3 or more characters long' })
-        .max(5, { message: 'tagLine : Must be 5 or fewer characters long' })
-        .nonempty({ message: 'tagLine is required' }).optional(),
+    puuid: PuuidSchema,
+    gameName: GameNameSchema.optional(),
+    tagLine: TagLineSchema.optional(),
 })
     // .strict() : All property is mandatory
     // satisfies : validate interface type

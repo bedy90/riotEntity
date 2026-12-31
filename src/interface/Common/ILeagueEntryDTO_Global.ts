@@ -20,10 +20,11 @@ export interface ILeagueEntryDTO_Global {
 
      /**
      * Player's encrypted puuid.
-     * @minLength 78
-     * @maxLength 78
+     * @remarks `Declarations.Puuid` (type partagé, bornes définies une seule fois) ; `queueType`
+     * ci-dessous référence déjà un type importé, d'où `ts-to-zod.config.cjs`, entrée
+     * `LeagueEntry_GlobalSchema`, `skipValidation: true`.
      */
-    puuid: string;
+    puuid: Declarations.Puuid;
 
     /**
      * @remarks `Declarations.QueueType` (enum centralisé, réutilisable) ; `| string` reste permissif

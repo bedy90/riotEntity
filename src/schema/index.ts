@@ -15,6 +15,7 @@ export * as LeagueExpSchema from './LeagueExp/index.js';
 export * as MatchSchema from './Match/index.js';
 
 export * as LOL_ChallengesSchema from './LOL_Challenges/index.js';
+export * as LOL_RSO_MatchSchema from './LOL_RSO_Match/index.js';
 export * as LOL_StatusSchema from './LOL_Status/index.js';
 
 export * as TFT_LeagueSchema from './TFT_League/index.js';

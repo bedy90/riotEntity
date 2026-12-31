@@ -242,10 +242,11 @@ export interface IParticipantDTO_v5 {
     profileIcon: number;
 
     /**
-     * @minLength 78
-     * @maxLength 78
+     * @remarks `Declarations.Puuid` (type partagé, bornes définies une seule fois) ; `championTransform`
+     * ci-dessus référence déjà un type importé, d'où `ts-to-zod.config.cjs`, entrée
+     * `Match_ParticipantSchema`, `skipValidation: true`.
      */
-    puuid: string;
+    puuid: Declarations.Puuid;
 
     quadraKills: number;
 

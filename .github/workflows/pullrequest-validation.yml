@@ -9,6 +9,7 @@ permissions:
   pull-requests: write
   checks: write
   issues: write
+  packages: read
 
 jobs:
   # -----------------------------------------
@@ -32,7 +33,7 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
 
     - id: setup
       name: Execute github composite
@@ -56,7 +57,7 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
 
     - id: setup
       name: Execute github composite
