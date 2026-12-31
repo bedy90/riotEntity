@@ -5,8 +5,22 @@ const validPuuid = 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEao
 
 describe('Has a valid TFT_League MiniSeriesDTO - Validate using validator', () => {
 
-	test('Using JSON object is valid', () => {
+	test('Using an untyped JSON object is valid', () => {
 		const jsonObject = {
+			losses: 1,
+			progress: 'WLWL',
+			target: 3,
+			wins: 2,
+		};
+
+		let result: any = Validators.TFT_LeagueMiniSeriesValidator.validate(jsonObject);
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(true);
+	});
+
+	test('Using a typed JSON object is valid', () => {
+		const jsonObject: Interfaces.ITFT_MiniSeriesDTO_v1 = {
 			losses: 1,
 			progress: 'WLWL',
 			target: 3,
@@ -21,9 +35,28 @@ describe('Has a valid TFT_League MiniSeriesDTO - Validate using validator', () =
 
 });
 
+describe('Has an invalid TFT_League MiniSeriesDTO - Validate using validator', () => {
+
+	test('Using an untyped JSON object with a negative value, invalid data', () => {
+		const jsonObject = {
+			losses: -1,
+			progress: 'WLWL',
+			target: 3,
+			wins: 2,
+		};
+
+		let result = Validators.TFT_LeagueMiniSeriesValidator.validate(jsonObject);
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(false);
+		expect(result.error).not.toBeNull();
+	});
+
+});
+
 describe('Has a valid TFT_League LeagueEntryDTO - Validate using validator', () => {
 
-	test('Using JSON object with rated fields is valid', () => {
+	test('Using an untyped JSON object with rated fields is valid', () => {
 		const jsonObject = {
 			leagueId: 'league-id',
 			puuid: validPuuid,
@@ -38,7 +71,7 @@ describe('Has a valid TFT_League LeagueEntryDTO - Validate using validator', () 
 			freshBlood: true,
 			inactive: false,
 			ratedTier: 'ORANGE',
-			ratedRating: '1200',
+			ratedRating: 1200,
 		};
 
 		let result: any = Validators.TFT_LeagueEntryValidator.validate(jsonObject);
@@ -51,8 +84,8 @@ describe('Has a valid TFT_League LeagueEntryDTO - Validate using validator', () 
 		expect(result.success).toBe(true);
 	});
 
-	test('Using interface version, is valid', () => {
-		const intBySpecificVersion: Interfaces.ITFT_LeagueEntryDTO_v1 = {
+	test('Using a typed JSON object with rated fields, is valid', () => {
+		const jsonObject: Interfaces.ITFT_LeagueEntryDTO_v1 = {
 			leagueId: 'league-id',
 			puuid: validPuuid,
 			queueType: 'RANKED_TFT_TURBO',
@@ -66,10 +99,10 @@ describe('Has a valid TFT_League LeagueEntryDTO - Validate using validator', () 
 			freshBlood: true,
 			inactive: false,
 			ratedTier: 'ORANGE',
-			ratedRating: '1200',
+			ratedRating: 1200,
 		};
 
-		let result: any = Validators.TFT_LeagueEntryValidator.validate(intBySpecificVersion);
+		let result: any = Validators.TFT_LeagueEntryValidator.validate(jsonObject);
 
 		expect(result).not.toBeNull();
 		expect(result.success).toBe(true);
@@ -79,7 +112,7 @@ describe('Has a valid TFT_League LeagueEntryDTO - Validate using validator', () 
 
 describe('Has an invalid TFT_League LeagueEntryDTO - Validate using validator', () => {
 
-	test('Using a missing puuid, invalid data', () => {
+	test('Using an untyped JSON object missing puuid, invalid data', () => {
 		const jsonObject = {
 			leagueId: 'league-id',
 			queueType: 'RANKED_TFT_TURBO',
@@ -93,7 +126,7 @@ describe('Has an invalid TFT_League LeagueEntryDTO - Validate using validator', 
 			freshBlood: true,
 			inactive: false,
 			ratedTier: 'ORANGE',
-			ratedRating: '1200',
+			ratedRating: 1200,
 		};
 
 		let result = Validators.TFT_LeagueEntryValidator.validate(jsonObject);
@@ -104,7 +137,35 @@ describe('Has an invalid TFT_League LeagueEntryDTO - Validate using validator', 
 		expect(result.error?.message).toContain('puuid is required');
 	});
 
-	test('Using a missing ratedTier, invalid data', () => {
+	// 'tooShort' is still a valid TS string, so this fixture can be typed - it's Zod's
+	// `.length(78)` refinement, not the static type, that rejects it.
+	test('Using a typed JSON object with a too-short puuid, invalid data', () => {
+		const jsonObject: Interfaces.ITFT_LeagueEntryDTO_v1 = {
+			leagueId: 'league-id',
+			puuid: 'tooShort',
+			queueType: 'RANKED_TFT_TURBO',
+			tier: 'GOLD',
+			rank: 'II',
+			leaguePoints: 50,
+			wins: 10,
+			losses: 5,
+			hotStreak: false,
+			veteran: false,
+			freshBlood: true,
+			inactive: false,
+			ratedTier: 'ORANGE',
+			ratedRating: 1200,
+		};
+
+		let result = Validators.TFT_LeagueEntryValidator.validate(jsonObject);
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(false);
+		expect(result.error).not.toBeNull();
+		expect(result.error?.message).toContain('Must be 78 characters long');
+	});
+
+	test('Using an untyped JSON object missing ratedTier, invalid data', () => {
 		const jsonObject = {
 			leagueId: 'league-id',
 			puuid: validPuuid,
@@ -118,7 +179,7 @@ describe('Has an invalid TFT_League LeagueEntryDTO - Validate using validator', 
 			veteran: false,
 			freshBlood: true,
 			inactive: false,
-			ratedRating: '1200',
+			ratedRating: 1200,
 		};
 
 		let result = Validators.TFT_LeagueEntryValidator.validate(jsonObject);
@@ -128,7 +189,7 @@ describe('Has an invalid TFT_League LeagueEntryDTO - Validate using validator', 
 		expect(result.error).not.toBeNull();
 	});
 
-	test('Using a puuid typed as a number, invalid data', () => {
+	test('Using an untyped JSON object with puuid typed as a number, invalid data', () => {
 		const jsonObject: any = {
 			leagueId: 'league-id',
 			puuid: 123456,
@@ -143,7 +204,7 @@ describe('Has an invalid TFT_League LeagueEntryDTO - Validate using validator', 
 			freshBlood: true,
 			inactive: false,
 			ratedTier: 'ORANGE',
-			ratedRating: '1200',
+			ratedRating: 1200,
 		};
 
 		let result = Validators.TFT_LeagueEntryValidator.validate(jsonObject);
@@ -154,7 +215,7 @@ describe('Has an invalid TFT_League LeagueEntryDTO - Validate using validator', 
 		expect(result.error?.message).toContain('not a string');
 	});
 
-	test('Using a summonerId typed as a number, invalid data', () => {
+	test('Using an untyped JSON object with summonerId typed as a number, invalid data', () => {
 		const jsonObject: any = {
 			leagueId: 'league-id',
 			puuid: validPuuid,
@@ -170,7 +231,7 @@ describe('Has an invalid TFT_League LeagueEntryDTO - Validate using validator', 
 			freshBlood: true,
 			inactive: false,
 			ratedTier: 'ORANGE',
-			ratedRating: '1200',
+			ratedRating: 1200,
 		};
 
 		let result = Validators.TFT_LeagueEntryValidator.validate(jsonObject);
@@ -185,7 +246,7 @@ describe('Has an invalid TFT_League LeagueEntryDTO - Validate using validator', 
 
 describe('Has a valid TFT_League LeagueItemDTO - Validate using validator', () => {
 
-	test('Using JSON object is valid', () => {
+	test('Using an untyped JSON object is valid', () => {
 		const jsonObject = {
 			freshBlood: true,
 			wins: 10,
@@ -214,11 +275,36 @@ describe('Has a valid TFT_League LeagueItemDTO - Validate using validator', () =
 		expect(result.success).toBe(true);
 	});
 
+	test('Using a typed JSON object (with the miniSeries sub-entity), is valid', () => {
+		const jsonObject: Interfaces.ITFT_LeagueItemDTO_v1 = {
+			freshBlood: true,
+			wins: 10,
+			miniSeries: {
+				losses: 1,
+				progress: 'WLW',
+				target: 3,
+				wins: 2,
+			},
+			inactive: false,
+			veteran: false,
+			hotStreak: false,
+			rank: 'II',
+			leaguePoints: 50,
+			losses: 5,
+			summonerId: 'summoner-id',
+		};
+
+		let result: any = Validators.TFT_LeagueItemValidator.validate(jsonObject);
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(true);
+	});
+
 });
 
 describe('Has an invalid TFT_League LeagueItemDTO - Validate using validator', () => {
 
-	test('Using a missing miniSeries, invalid data', () => {
+	test('Using an untyped JSON object missing the miniSeries sub-entity, invalid data', () => {
 		const jsonObject = {
 			freshBlood: true,
 			wins: 10,
@@ -242,7 +328,7 @@ describe('Has an invalid TFT_League LeagueItemDTO - Validate using validator', (
 
 describe('Has a valid TFT_League LeagueListDTO - Validate using validator', () => {
 
-	test('Using JSON object is valid', () => {
+	test('Using an untyped JSON object is valid', () => {
 		const jsonObject = {
 			leagueId: 'league-id',
 			tier: 'GOLD',
@@ -279,11 +365,44 @@ describe('Has a valid TFT_League LeagueListDTO - Validate using validator', () =
 		expect(result.success).toBe(true);
 	});
 
+	test('Using a typed JSON object (with a nested entry sub-entity), is valid', () => {
+		const jsonObject: Interfaces.ITFT_LeagueListDTO_v1 = {
+			leagueId: 'league-id',
+			tier: 'GOLD',
+			name: 'Gold League',
+			queue: 'RANKED_TFT_TURBO',
+			entries: [
+				{
+					freshBlood: true,
+					wins: 10,
+					miniSeries: {
+						losses: 1,
+						progress: 'WLW',
+						target: 3,
+						wins: 2,
+					},
+					inactive: false,
+					veteran: false,
+					hotStreak: false,
+					rank: 'II',
+					leaguePoints: 50,
+					losses: 5,
+					summonerId: 'summoner-id',
+				},
+			],
+		};
+
+		let result: any = Validators.TFT_LeagueListValidator.validate(jsonObject);
+
+		expect(result).not.toBeNull();
+		expect(result.success).toBe(true);
+	});
+
 });
 
 describe('Has an invalid TFT_League LeagueListDTO - Validate using validator', () => {
 
-	test('Using an invalid entry, invalid data', () => {
+	test('Using an untyped JSON object with an invalid nested entry sub-entity (missing miniSeries), invalid data', () => {
 		const jsonObject = {
 			leagueId: 'league-id',
 			tier: 'GOLD',

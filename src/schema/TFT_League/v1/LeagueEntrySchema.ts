@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { Interfaces, Declarations } from '../../../index.js';
 import { MiniSeriesSchema_Global } from '../../Common/MiniSeriesSchema_Global.js';
+import { PuuidSchema } from '../../Common/Fields/PuuidSchema.js';
 
 /**
  * @remarks Pas un alias de LeagueEntrySchema_Global : contrairement aux autres namespaces
@@ -12,9 +13,7 @@ export const LeagueEntrySchema_v1 = z.object({
     summonerId: z.string({ error: 'not a string' })
         .max(63, { message: 'summonerId : Must be 63 characters long' })
         .nonempty({ message: 'summonerId is required' }).optional(),
-    puuid: z.string({ error: (issue) => issue.input === undefined ? 'puuid is required' : 'not a string' })
-        .length(78, { message: 'puuid : Must be 78 characters long' })
-        .nonempty({ message: 'puuid is required' }),
+    puuid: PuuidSchema,
     /**
      * `z.enum()` + `| string` : reproduit `Declarations.QueueType | string` (hérité de
      * `Common.ILeagueEntryDTO_Global`). `ts-to-zod` ne peut pas valider ce champ (limitation de
@@ -34,5 +33,5 @@ export const LeagueEntrySchema_v1 = z.object({
     inactive: z.boolean(),
     miniSeries: MiniSeriesSchema_Global.optional(),
     ratedTier: z.string(),
-    ratedRating: z.string(),
+    ratedRating: z.number().int().min(0),
 }).strict() satisfies z.ZodType<Interfaces.ITFT_LeagueEntryDTO_v1>;
