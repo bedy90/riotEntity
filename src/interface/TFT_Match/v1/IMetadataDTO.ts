@@ -11,12 +11,12 @@ export interface IMetadataDTO_v1 {
     /**
      * 	Match data version.
      */
-    dataVersion: string;
+    data_version: string;
 
     /**
      * Match id.
      */
-    matchId: string;
+    match_id: string;
 
     /**
      * A list of participant PUUIDs.
