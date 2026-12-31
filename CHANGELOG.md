@@ -38,6 +38,37 @@ Changelog entries are classified using the following labels _(from [keep-a-chang
 
 </details>
 
+## [2027.1.1] - 2026-12-31
+<details>
+  <summary>Version 2027.1.1</summary>
+
+### Added
+- Completed the Match v5 timeline DTO (`GET /lol/match/v5/matches/{matchId}/timeline`), previously an empty `@NotImplemented` stub: metadata, game info, frames, participant frames, events, position, damage/champion stats and replay, per the official Riot snapshot
+- Added the `LOL_RSO_Match` v1 entity (RSO-authenticated match endpoint), reusing the `Match v5` DTO shape since the response is identical
+- Completed `ChallengeInfo`/`ChallengePoint` (previously inline `@NotImplemented` stubs) and added `PlayerClientPreferences` under LOL Challenges v1
+- Centralized `puuid`, `gameName` and `tagLine` validation bounds into shared `Declarations.Puuid`/`GameName`/`TagLine` types, with a dedicated Zod schema and validator for each (`PuuidValidator`, `GameNameValidator`, `TagLineValidator`)
+- Added a Riot API documentation-audit tool (`scripts/fetch-riot-api-doc.ps1`), reading the developer portal's internal JSON endpoint since the public SPA can't be read by a simple fetch; 17 generated snapshots under `documentation/riot-api-snapshots/` drove this release's fixes
+- New GitHub label `area:documentation`, and `area:generator` extended to also cover `management/**/*`
+
+### Changed
+- Adopted the new shared `Declarations.Puuid` field across Account, Champion Mastery, Clash, Common, League, League Exp, Match v5 and TFT League/Match DTOs (no behavior change where only the source of truth moved)
+- Aligned `ts-to-zod.config.cjs` with the field-centralization and Match v5 timeline additions above
+- Added a `CLAUDE.md` project guide documenting the interface/schema/validator architecture
+- Removed now-implied `esModuleInterop`/`allowSyntheticDefaultImports` from `tsconfig.json` (already implied by `module: NodeNext`), added `ignoreDeprecations: "5.0"`
+- Bumped `actions/checkout` v4 → v5 in CI workflows (Node 20 end-of-life on GitHub-hosted runners)
+- Added the `packages: read` permission to the PR validation workflow, required by the shared setup action that points npm at GitHub Packages
+- Updated `.npmrc`/`.nvmrc` examples to reflect the correct registry and Node.js version
+
+### Fixed
+- `ICurrentGameParticipant_Global.summonerId` (and its Spectator v4 alias) made optional — Riot has deprecated it on spectator endpoints
+- **BREAKING:** `IContentDTO_Global.local` was a typo for the real field `locale`
+- **BREAKING:** `IChampionInfo_v3.freeChampionIdsForNewPlayers`/`.freeChampionIds` renamed to `.newplayer`/`.sr` to match Riot's actual response; `maxNewPlayerLevel` made optional (removed from the current response)
+- **BREAKING:** `IMetadataDTO_v1` (TFT Match) `.dataVersion`/`.matchId` renamed to `.data_version`/`.match_id`; several documented fields were missing (`endOfGameResult`, `gameCreation`, `gameId`, `mapId`, `queue_id`, `tft_game_type`, `tft_set_core_name`, `riotIdGameName`, `riotIdTagline`, `win`, `itemNames`); `game_variation`/old `queueId` deprecated in favor of `queue_id`; `IUnitDTO.chosen` made optional
+- **BREAKING:** `IMatchIds_v5` corrected to `string[]` (was a non-functional `{ matchIds: string[] }` stub that never matched Riot's real array response); `IChallengesDTO_v5.AssistStreakCount` renamed to `'12AssistStreakCount'` to match Riot's actual (digit-prefixed) field name
+- **BREAKING:** `ILeagueEntryDTO_v1.ratedRating` (TFT League, `RANKED_TFT_TURBO` only) changed from `string` to `number`, matching Riot's documented integer type
+
+</details>
+
 ## [2026.1.2] - 2026-12-27
 <details>
   <summary>Version 2026.1.2</summary>
