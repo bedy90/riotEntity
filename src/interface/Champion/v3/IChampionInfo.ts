@@ -10,19 +10,22 @@ export interface IChampionInfo_v3 {
     /**
      * The maximum level required to be considered a "newPlayer".
      * @format int
+     * @removed
      */
-    maxNewPlayerLevel: number;
+    maxNewPlayerLevel?: number;
 
     /**
-     * Champion rotate for "newPlayer"
+     * Champion rotate for "newPlayer". Nommé `freeChampionIdsForNewPlayers` dans une ancienne
+     * version de l'API, renommé `newplayer` depuis (doc officielle Riot, champion-v3).
      * @elementFormat int
      */
-    freeChampionIdsForNewPlayers: number[];
+    newplayer: number[];
 
     /**
-     * Champion rotate. (for all player we are not a "newPlayer")
+     * Champion rotate. (for all player we are not a "newPlayer"). Nommé `freeChampionIds` dans
+     * une ancienne version de l'API, renommé `sr` depuis (doc officielle Riot, champion-v3).
      * @elementFormat int
      */
-    freeChampionIds: number[];
+    sr: number[];
 }
 
