@@ -1,3 +1,5 @@
+import { Declarations } from '../../../index.js';
+
 /**
  * Interface IApexPlayerInfoDTO
  *
@@ -9,10 +11,12 @@
  */
 export interface IApexPlayerInfoDTO_v1 {
     /**
-     * @minLength 78
-     * @maxLength 78
+     * @remarks `Declarations.Puuid` (type partagé, bornes définies une seule fois). Le schéma
+     * utilise `z.string().length(78)` — `ts-to-zod` ne peut pas valider ce champ (limitation de
+     * l'outil sur les types importés d'un autre fichier, voir `ts-to-zod.config.cjs`, entrée
+     * `ApexPlayerInfoSchema`, `skipValidation: true`).
      */
-    puuid: string;
+    puuid: Declarations.Puuid;
 
     value: number;
 

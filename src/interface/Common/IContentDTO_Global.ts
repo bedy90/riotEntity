@@ -7,7 +7,7 @@
  * @strict
  */
 export interface IContentDTO_Global {
-    local: string;
+    locale: string;
 
     content: string;
 }

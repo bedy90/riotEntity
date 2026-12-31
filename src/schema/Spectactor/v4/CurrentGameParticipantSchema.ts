@@ -12,7 +12,7 @@ export const CurrentGameParticipantSchema_v4 = z.object({
     perks: PerksSchema_v4,
     profileIconId: z.bigint(),
     teamId: z.bigint(),
-    summonerId: z.string(),
+    summonerId: z.string().optional(),
     puuid: z.string({ error: (issue) => issue.input === undefined ? 'puuid is required' : 'not a string' })
         .length(78, { message: 'puuid : Must be 78 characters long' })
         .nonempty({ message: 'puuid is required' }),

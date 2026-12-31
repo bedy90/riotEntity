@@ -9,7 +9,10 @@
       - any-glob-to-any-file: "src/validator/**/*"
 "area:generator":
   - changed-files:
-      - any-glob-to-any-file: "scripts/**/*"
+      - any-glob-to-any-file: ["scripts/**/*", "management/**/*"]
 "area:declaration":
   - changed-files:
       - any-glob-to-any-file: "src/declaration/**/*"
+"area:documentation":
+  - changed-files:
+      - any-glob-to-any-file: "documentation/**/*"

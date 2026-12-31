@@ -2,9 +2,9 @@ import { z } from 'zod';
 import { Interfaces } from '../../../index.js';
 
 export const ChampionInfoSchema_v3 = z.object({
-    maxNewPlayerLevel: z.number().int(),
-    freeChampionIdsForNewPlayers: z.array(z.number().int()),
-    freeChampionIds: z.array(z.number().int()),
+    maxNewPlayerLevel: z.number().int().optional(),
+    newplayer: z.array(z.number().int()),
+    sr: z.array(z.number().int()),
 })
 .strict() satisfies z.ZodType<Interfaces.IChampionInfo_v3>;
 

@@ -4,6 +4,7 @@ export * from './CurrentGameInfoSchema_Global.js';
 export * from './CurrentGameParticipantSchema_Global.js';
 export * from './FeaturedGameInfoSchema_Global.js';
 export * from './FeaturedGamesSchema_Global.js';
+export * from './Fields/index.js';
 export * from './GameCustomizationObjectSchema_Global.js';
 export * from './LeagueEntrySchema_Global.js';
 export * from './MiniSeriesSchema_Global.js';

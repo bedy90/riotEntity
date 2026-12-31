@@ -1,3 +1,5 @@
+import { Declarations } from '../../index.js';
+
 /**
  * Interface IParticipant_Global
  *
@@ -23,11 +25,13 @@ export interface IParticipant_Global {
     summonerId: string;
 
     /**
-     * Encrypted puuid of this participant
-     * @minLength 78
-     * @maxLength 78
+     * Encrypted puuid of this participant.
+     * @remarks `Declarations.Puuid` (type partagé, bornes définies une seule fois). Le schéma
+     * utilise `z.string().length(78)` — `ts-to-zod` ne peut pas valider ce champ (limitation de
+     * l'outil sur les types importés d'un autre fichier, voir `ts-to-zod.config.cjs`, entrée
+     * `Participant_GlobalSchema`, `skipValidation: true`).
      */
-    puuid: string;
+    puuid: Declarations.Puuid;
 
     /**
      * The ID of the champion played by this participant

@@ -3,6 +3,7 @@ import { Interfaces, Declarations } from '../../../index.js';
 import { ChallengesSchema_v5 } from './ChallengesSchema.js';
 import { MissionsSchema_v5 } from './MissionsSchema.js';
 import { PerksSchema_v5 } from './PerksSchema.js';
+import { PuuidSchema } from '../../Common/Fields/PuuidSchema.js';
 
 export const ParticipantSchema_v5 = z.object({
     allInPings: z.number().int(),
@@ -103,9 +104,7 @@ export const ParticipantSchema_v5 = z.object({
     playerSubteamId: z.number().int(),
     pushPings: z.number().int(),
     profileIcon: z.number().int(),
-    puuid: z.string({ error: (issue) => issue.input === undefined ? 'puuid is required' : 'not a string' })
-        .length(78, { message: 'puuid : Must be 78 characters long' })
-        .nonempty({ message: 'puuid is required' }),
+    puuid: PuuidSchema,
     quadraKills: z.number().int(),
     riotIdGameName: z.string(),
     riotIdTagline: z.string(),
