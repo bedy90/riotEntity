@@ -2,6 +2,7 @@ export * from './Account/index.js';
 export * from './Champion/index.js';
 export * from './ChampionMastery/index.js';
 export * from './Clash/index.js';
+export * from './Common/index.js';
 export * from './League/index.js';
 export * from './LeagueExp/index.js';
 export * from './Match/index.js';
