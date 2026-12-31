@@ -22,17 +22,23 @@
   {
     "name": "AccountSchema",
     "input": "src/interface/Account/v1/IAccountDTO.ts",
-    "output": "generate/schema/Account/v1/AccountSchema.zod.ts"
+    "output": "generate/schema/Account/v1/AccountSchema.zod.ts",
+    // puuid/gameName/tagLine référencent Declarations.Puuid/GameName/TagLine (type importé) : voir note en tête de fichier.
+    "skipValidation": true
   },
   {
     "name": "AccountRegionSchema",
     "input": "src/interface/Account/v1/IAccountRegionDTO.ts",
-    "output": "generate/schema/Account/v1/AccountRegionSchema.zod.ts"
+    "output": "generate/schema/Account/v1/AccountRegionSchema.zod.ts",
+    // puuid référence Declarations.Puuid (type importé) : voir note en tête de fichier.
+    "skipValidation": true
   },
   {
     "name": "ActiveShardSchema",
     "input": "src/interface/Account/v1/IActiveShardDTO.ts",
-    "output": "generate/schema/Account/v1/ActiveShardSchema.zod.ts"
+    "output": "generate/schema/Account/v1/ActiveShardSchema.zod.ts",
+    // puuid référence Declarations.Puuid (type importé) : voir note en tête de fichier.
+    "skipValidation": true
   },
   {
     "name": "ChampionInfoSchema",
@@ -42,7 +48,9 @@
   {
     "name": "ChampionMasterySchema",
     "input": "src/interface/ChampionMastery/v4/IChampionMasteryDTO.ts",
-    "output": "generate/schema/ChampionMastery/v4/ChampionMasterySchema.zod.ts"
+    "output": "generate/schema/ChampionMastery/v4/ChampionMasterySchema.zod.ts",
+    // puuid référence Declarations.Puuid (type importé) : voir note en tête de fichier.
+    "skipValidation": true
   },
   {
     "name": "NextSeasonMilestonesSchema",
@@ -58,7 +66,7 @@
     "name": "PlayerSchema",
     "input": "src/interface/Clash/v1/IPlayerDTO.ts",
     "output": "generate/schema/Clash/v1/PlayerSchema.zod.ts",
-    // position/role référencent Declarations.ClashPosition/ClashRole (enum importé) : voir note en tête de fichier.
+    // puuid/position/role référencent Declarations.Puuid/ClashPosition/ClashRole (type/enum importés) : voir note en tête de fichier.
     "skipValidation": true
   },
   {
@@ -96,7 +104,9 @@
   {
     "name": "CurrentGameParticipant_GlobalSchema",
     "input": "src/interface/Common/ICurrentGameParticipant_Global.ts",
-    "output": "generate/schema/Common/CurrentGameParticipant_GlobalSchema.zod.ts"
+    "output": "generate/schema/Common/CurrentGameParticipant_GlobalSchema.zod.ts",
+    // puuid référence Declarations.Puuid (type importé) : voir note en tête de fichier.
+    "skipValidation": true
   },
   {
     "name": "FeaturedGameInfo_GlobalSchema",
@@ -119,7 +129,7 @@
     "name": "LeagueEntry_GlobalSchema",
     "input": "src/interface/Common/ILeagueEntryDTO_Global.ts",
     "output": "generate/schema/Common/LeagueEntry_GlobalSchema.zod.ts",
-    // queueType référence Declarations.QueueType (enum importé) : voir note en tête de fichier.
+    // puuid/queueType référencent Declarations.Puuid/QueueType (type/enum importés) : voir note en tête de fichier.
     "skipValidation": true
   },
   {
@@ -135,7 +145,9 @@
   {
     "name": "Participant_GlobalSchema",
     "input": "src/interface/Common/IParticipant_Global.ts",
-    "output": "generate/schema/Common/Participant_GlobalSchema.zod.ts"
+    "output": "generate/schema/Common/Participant_GlobalSchema.zod.ts",
+    // puuid référence Declarations.Puuid (type importé) : voir note en tête de fichier.
+    "skipValidation": true
   },
   {
     "name": "Perks_GlobalSchema",
@@ -157,7 +169,9 @@
   {
     "name": "Summoner_GlobalSchema",
     "input": "src/interface/Common/ISummonerDTO_Global.ts",
-    "output": "generate/schema/Common/Summoner_GlobalSchema.zod.ts"
+    "output": "generate/schema/Common/Summoner_GlobalSchema.zod.ts",
+    // puuid référence Declarations.Puuid (type importé) : voir note en tête de fichier.
+    "skipValidation": true
   },
   {
     "name": "Update_GlobalSchema",
@@ -169,7 +183,9 @@
   {
     "name": "League_LeagueItemSchema",
     "input": "src/interface/League/v4/ILeagueItemDTO.ts",
-    "output": "generate/schema/League/v4/LeagueItemSchema.zod.ts"
+    "output": "generate/schema/League/v4/LeagueItemSchema.zod.ts",
+    // puuid référence Declarations.Puuid (type importé) : voir note en tête de fichier.
+    "skipValidation": true
   },
   {
     "name": "League_LeagueListSchema",
@@ -179,7 +195,9 @@
   {
     "name": "ApexPlayerInfoSchema",
     "input": "src/interface/LOL_Challenges/v1/IApexPlayerInfoDTO.ts",
-    "output": "generate/schema/LOL_Challenges/v1/ApexPlayerInfoSchema.zod.ts"
+    "output": "generate/schema/LOL_Challenges/v1/ApexPlayerInfoSchema.zod.ts",
+    // puuid référence Declarations.Puuid (type importé) : voir note en tête de fichier.
+    "skipValidation": true
   },
   {
     "name": "ChallengeConfigInfoSchema",
@@ -209,11 +227,36 @@
     "output": "generate/schema/Match/v5/ChallengesSchema.zod.ts"
   },
   {
+    "name": "ChampionStatsSchema",
+    "input": "src/interface/Match/v5/IChampionStatsDTO.ts",
+    "output": "generate/schema/Match/v5/ChampionStatsSchema.zod.ts"
+  },
+  {
+    "name": "DamageStatsSchema",
+    "input": "src/interface/Match/v5/IDamageStatsDTO.ts",
+    "output": "generate/schema/Match/v5/DamageStatsSchema.zod.ts"
+  },
+  {
+    "name": "EventsTimeLineSchema",
+    "input": "src/interface/Match/v5/IEventsTimeLineDTO.ts",
+    "output": "generate/schema/Match/v5/EventsTimeLineSchema.zod.ts"
+  },
+  {
+    "name": "FramesTimeLineSchema",
+    "input": "src/interface/Match/v5/IFramesTimeLineDTO.ts",
+    "output": "generate/schema/Match/v5/FramesTimeLineSchema.zod.ts"
+  },
+  {
     "name": "Match_InfoSchema",
     "input": "src/interface/Match/v5/IInfoDTO.ts",
     "output": "generate/schema/Match/v5/InfoSchema.zod.ts",
     // gameMode/gameType référencent Declarations.GameMode/GameType (enum importé) : voir note en tête de fichier.
     "skipValidation": true
+  },
+  {
+    "name": "InfoTimeLineSchema",
+    "input": "src/interface/Match/v5/IInfoTimeLineDTO.ts",
+    "output": "generate/schema/Match/v5/InfoTimeLineSchema.zod.ts"
   },
   {
     "name": "Match_MatchSchema",
@@ -229,6 +272,11 @@
     "name": "Match_MetadataSchema",
     "input": "src/interface/Match/v5/IMetadataDTO.ts",
     "output": "generate/schema/Match/v5/MetadataSchema.zod.ts"
+  },
+  {
+    "name": "MetadataTimeLineSchema",
+    "input": "src/interface/Match/v5/IMetadataTimeLineDTO.ts",
+    "output": "generate/schema/Match/v5/MetadataTimeLineSchema.zod.ts"
   },
   {
     "name": "MissionsSchema",
@@ -249,8 +297,23 @@
     "name": "Match_ParticipantSchema",
     "input": "src/interface/Match/v5/IParticipantDTO.ts",
     "output": "generate/schema/Match/v5/ParticipantSchema.zod.ts",
-    // championTransform référence Declarations.KaynChampionTransform (enum importé) : voir note en tête de fichier.
+    // puuid/championTransform référencent Declarations.Puuid/KaynChampionTransform (type/enum importés) : voir note en tête de fichier.
     "skipValidation": true
+  },
+  {
+    "name": "ParticipantFrameSchema",
+    "input": "src/interface/Match/v5/IParticipantFrameDTO.ts",
+    "output": "generate/schema/Match/v5/ParticipantFrameSchema.zod.ts"
+  },
+  {
+    "name": "ParticipantFramesSchema",
+    "input": "src/interface/Match/v5/IParticipantFramesDTO.ts",
+    "output": "generate/schema/Match/v5/ParticipantFramesSchema.zod.ts"
+  },
+  {
+    "name": "ParticipantTimeLineSchema",
+    "input": "src/interface/Match/v5/IParticipantTimeLineDTO.ts",
+    "output": "generate/schema/Match/v5/ParticipantTimeLineSchema.zod.ts"
   },
   {
     "name": "PerksSchema",
@@ -273,9 +336,24 @@
     "output": "generate/schema/Match/v5/PerkStyleSelectionSchema.zod.ts"
   },
   {
+    "name": "PositionSchema",
+    "input": "src/interface/Match/v5/IPositionDTO.ts",
+    "output": "generate/schema/Match/v5/PositionSchema.zod.ts"
+  },
+  {
+    "name": "ReplaySchema",
+    "input": "src/interface/Match/v5/IReplayDTO.ts",
+    "output": "generate/schema/Match/v5/ReplaySchema.zod.ts"
+  },
+  {
     "name": "Match_TeamSchema",
     "input": "src/interface/Match/v5/ITeamDTO.ts",
     "output": "generate/schema/Match/v5/TeamSchema.zod.ts"
+  },
+  {
+    "name": "TimelineSchema",
+    "input": "src/interface/Match/v5/ITimelineDTO.ts",
+    "output": "generate/schema/Match/v5/TimelineSchema.zod.ts"
   },
   {
     "name": "CurrentGameParticipantSchema",
@@ -291,7 +369,7 @@
     "name": "LeagueEntrySchema",
     "input": "src/interface/TFT_League/v1/ILeagueEntryDTO.ts",
     "output": "generate/schema/TFT_League/v1/LeagueEntrySchema.zod.ts",
-    // queueType (hérité de Common.ILeagueEntryDTO_Global) référence Declarations.QueueType (enum importé) : voir note en tête de fichier.
+    // puuid/queueType (hérité de Common.ILeagueEntryDTO_Global) référencent Declarations.Puuid/QueueType (type/enum importés) : voir note en tête de fichier.
     "skipValidation": true
   },
   {
@@ -327,7 +405,9 @@
   {
     "name": "TFT_Match_ParticipantSchema",
     "input": "src/interface/TFT_Match/v1/IParticipantDTO.ts",
-    "output": "generate/schema/TFT_Match/v1/ParticipantSchema.zod.ts"
+    "output": "generate/schema/TFT_Match/v1/ParticipantSchema.zod.ts",
+    // puuid référence Declarations.Puuid (type importé) : voir note en tête de fichier.
+    "skipValidation": true
   },
   {
     "name": "TraitSchema",
