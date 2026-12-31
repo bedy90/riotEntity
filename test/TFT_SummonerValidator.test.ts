@@ -5,7 +5,7 @@ const validPuuid = 'pDxMtQ0DTUZAxSu3WZz9itOTPphTc-9b9uTIrQXsQGFXxhgnaIIhyfY9NEao
 
 describe('Has a valid TFT SummonerDTO - Validate using validator', () => {
 
-    test('Using JSON object is valid', () => {
+    test('Using an untyped JSON object is valid', () => {
         const jsonObject = {
             puuid: validPuuid,
             profileIconId: 1433,
@@ -23,14 +23,28 @@ describe('Has a valid TFT SummonerDTO - Validate using validator', () => {
         expect(result.success).toBe(true);
     });
 
-    test('Using interface version without optional revisionDate, is valid', () => {
-        const intBySpecificVersion: Interfaces.ITFT_SummonerDTO_v1 = {
+    test('Using a typed JSON object, is valid', () => {
+        const jsonObject: Interfaces.ITFT_SummonerDTO_v1 = {
+            puuid: validPuuid,
+            profileIconId: 1433,
+            revisionDate: 1745890069000n,
+            summonerLevel: 351n,
+        };
+
+        let result: any = Validators.TFT_SummonerValidator.validate(jsonObject);
+
+        expect(result).not.toBeNull();
+        expect(result.success).toBe(true);
+    });
+
+    test('Using a typed JSON object without optional revisionDate, is valid', () => {
+        const jsonObject: Interfaces.ITFT_SummonerDTO_v1 = {
             puuid: validPuuid,
             profileIconId: 1433,
             summonerLevel: 351n,
         };
 
-        let result: any = Validators.TFT_SummonerValidator.validate(intBySpecificVersion);
+        let result: any = Validators.TFT_SummonerValidator.validate(jsonObject);
 
         expect(result).not.toBeNull();
         expect(result.success).toBe(true);
@@ -40,7 +54,7 @@ describe('Has a valid TFT SummonerDTO - Validate using validator', () => {
 
 describe('Has an invalid TFT SummonerDTO - Validate using validator', () => {
 
-    test('Using a missing puuid, invalid data', () => {
+    test('Using an untyped JSON object missing puuid, invalid data', () => {
         const jsonObject = {
             profileIconId: 1433,
             revisionDate: 1745890069000n,
@@ -55,7 +69,24 @@ describe('Has an invalid TFT SummonerDTO - Validate using validator', () => {
         expect(result.error?.message).toContain('puuid is required');
     });
 
-    test('Using a summonerLevel sent as a number instead of bigint, invalid data', () => {
+    // 'tooShort' is still a valid TS string, so this fixture can be typed - it's Zod's
+    // `.length(78)` refinement, not the static type, that rejects it.
+    test('Using a typed JSON object with a too-short puuid, invalid data', () => {
+        const jsonObject: Interfaces.ITFT_SummonerDTO_v1 = {
+            puuid: 'tooShort',
+            profileIconId: 1433,
+            summonerLevel: 351n,
+        };
+
+        let result = Validators.TFT_SummonerValidator.validate(jsonObject);
+
+        expect(result).not.toBeNull();
+        expect(result.success).toBe(false);
+        expect(result.error).not.toBeNull();
+        expect(result.error?.message).toContain('Must be 78 characters long');
+    });
+
+    test('Using an untyped JSON object with a summonerLevel sent as a number instead of bigint, invalid data', () => {
         const jsonObject = {
             puuid: validPuuid,
             profileIconId: 1433,
