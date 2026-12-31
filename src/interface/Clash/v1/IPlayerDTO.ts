@@ -11,11 +11,12 @@ import { Declarations } from '../../../index.js';
  */
 export interface IPlayerDTO_v1 {
      /**
-     * Player Universal Unique Identifier
-     * @minLength 78
-     * @maxLength 78
+     * Player Universal Unique Identifier.
+     * @remarks `Declarations.Puuid` (type partagé, bornes définies une seule fois) ; `position`/`role`
+     * ci-dessous référencent déjà des types importés, d'où `ts-to-zod.config.cjs`, entrée
+     * `PlayerSchema`, `skipValidation: true`.
      */
-    puuid: string;
+    puuid: Declarations.Puuid;
 
     /**
      * Team Universal Unique Identifier. Only included if the player is on a team.
