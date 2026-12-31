@@ -339,9 +339,9 @@ describe('Has an invalid TFT_Match MetadataDTO - Validate using validator', () =
 
 const validInfo: Interfaces.ITFT_InfoDTO_v1 = {
 	endOfGameResult: 'GameComplete',
-	gameCreation: 1700000000000,
-	gameId: 1234567890,
-	game_datetime: 1700000000000,
+	gameCreation: 1700000000000n,
+	gameId: 1234567890n,
+	game_datetime: 1700000000000n,
 	game_length: 1800,
 	game_variation: '',
 	game_version: 'Version 14.1',
